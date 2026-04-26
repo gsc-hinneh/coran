@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lecture du Coran — Programme complet Juz' Amma · GSC Hînneh</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:linear-gradient(150deg,#050F1C 0%,#0A1826 55%,#050F1C 100%);color:#F2E2B8;font-family:Georgia,'Times New Roman',serif}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:#C9973A;border-radius:3px}
+.ar{font-family:'Noto Naskh Arabic','Arabic Typesetting','Traditional Arabic',serif;direction:rtl}
+
+.fbtn{padding:4px 12px;border-radius:14px;border:1px solid rgba(27,138,122,.3);background:transparent;color:rgba(27,138,122,.6);cursor:pointer;font-size:.76rem;transition:all .2s}
+.fbtn.on{background:rgba(27,138,122,.18);border-color:#1B8A7A;color:#7EC8B8;font-weight:600}
+.extract-note{background:rgba(201,151,58,.07);border:1px solid rgba(201,151,58,.2);border-radius:6px;padding:6px 10px;font-size:.75rem;color:#C9973A;margin-bottom:10px;text-align:center}
+
+/* ── HEADER ── */
+#header{text-align:center;padding:18px 14px 8px;border-bottom:1px solid rgba(201,151,58,.14);background:linear-gradient(180deg,rgba(201,151,58,.05) 0%,transparent 100%)}
+#title-ar{font-size:1.55rem;color:#C9973A;margin-bottom:2px}
+#title-fr{font-size:.9rem;color:#8BA0C4}
+#subtitle{font-size:.68rem;color:#4A5868;margin-top:2px}
+
+/* ── SURAH NAV ── */
+#surah-nav{display:flex;justify-content:center;gap:6px;padding:9px 10px 6px;flex-wrap:wrap;border-bottom:1px solid rgba(201,151,58,.1)}
+.snav{padding:6px 11px;border-radius:8px;border:1px solid rgba(201,151,58,.2);background:rgba(201,151,58,.04);color:rgba(242,226,184,.5);cursor:pointer;font-size:.8rem;transition:all .2s;text-align:center;min-width:75px}
+.snav:hover{border-color:rgba(201,151,58,.4);color:#F2E2B8}
+.snav.on{background:rgba(201,151,58,.18);border-color:#C9973A;color:#E8C068}
+.snav-ar{font-size:.95rem;display:block;margin-bottom:1px}
+.snav-fr{font-size:.62rem;display:block;opacity:.7}
+.snav-num{font-size:.56rem;display:block;color:#C9973A;margin-top:1px}
+
+/* ── PROGRESS ── */
+#progress-wrap{padding:7px 13px;max-width:900px;margin:0 auto}
+#progress-labels{display:flex;justify-content:space-between;font-size:.68rem;color:#4A5868;margin-bottom:4px}
+#progress-bar-bg{height:3px;background:rgba(255,255,255,.06);border-radius:2px;overflow:hidden}
+#progress-bar{height:100%;width:0%;background:linear-gradient(90deg,#1B8A7A,#C9973A);border-radius:2px;transition:width .5s}
+
+/* ── TABS ── */
+#tabs{display:flex;justify-content:center;gap:6px;padding:6px 0 10px;flex-wrap:wrap}
+.tab{padding:6px 13px;border-radius:18px;border:1px solid rgba(201,151,58,.2);background:transparent;color:rgba(242,226,184,.44);cursor:pointer;font-size:.83rem;transition:all .2s}
+.tab.on{background:rgba(201,151,58,.16);border-color:#C9973A;color:#E8C068}
+
+#content{max-width:940px;margin:0 auto;padding:0 11px 50px}
+.tip{background:rgba(27,138,122,.07);border:1px solid rgba(27,138,122,.16);border-radius:8px;padding:8px 12px;margin-bottom:12px;font-size:.82rem;color:#8BCABD;text-align:center}
+
+/* ── FATIHA LAYOUT ── */
+#fatiha-layout{display:flex;gap:12px;flex-wrap:wrap}
+#fatiha-col{flex:1 1 258px}
+#detail-col{flex:1.2 1 282px}
+.vblock{margin-bottom:9px;background:rgba(255,255,255,.022);border:1px solid rgba(201,151,58,.17);border-radius:10px;overflow:hidden}
+.vhead{padding:5px 11px;background:rgba(201,151,58,.07);border-bottom:1px solid rgba(201,151,58,.17);display:flex;justify-content:space-between;align-items:center;gap:7px}
+.vlabel{font-size:.7rem;color:#C9973A;white-space:nowrap}
+.vtr{font-size:.66rem;color:rgba(242,226,184,.28);text-align:right;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vwords{padding:7px 9px;display:flex;flex-wrap:wrap;direction:rtl}
+.wbtn{cursor:pointer;padding:4px 9px 5px;margin:3px;border:1px solid rgba(201,151,58,.15);border-radius:7px;background:rgba(201,151,58,.04);color:#F2E2B8;font-size:1.32rem;line-height:1.9;transition:all .2s;outline:none;direction:rtl;font-family:'Noto Naskh Arabic','Traditional Arabic',serif}
+.wbtn:hover{background:rgba(201,151,58,.13);border-color:rgba(201,151,58,.45);transform:translateY(-1px)}
+.wbtn.sel{background:rgba(201,151,58,.22);border-color:#C9973A;box-shadow:0 0 12px rgba(201,151,58,.24);color:#E8C068}
+.wbtn.done{border-color:rgba(27,138,122,.28);background:rgba(27,138,122,.06)}
+.rdots{display:flex;gap:2px;justify-content:center;margin-top:1px}
+.rdot{width:5px;height:5px;border-radius:50%;display:inline-block}
+.detail-empty{background:rgba(255,255,255,.015);border:1px dashed rgba(201,151,58,.14);border-radius:12px;padding:40px 14px;text-align:center}
+#detail-panel{background:rgba(255,255,255,.022);border:1px solid rgba(201,151,58,.25);border-radius:12px;overflow:hidden;position:sticky;top:10px;display:none}
+#word-header{padding:10px 13px;background:linear-gradient(135deg,rgba(201,151,58,.09),rgba(27,138,122,.04));border-bottom:1px solid rgba(255,255,255,.06)}
+#word-nav{display:flex;justify-content:space-between;margin-bottom:8px}
+#word-ar{font-size:2.5rem;color:#E8C068;line-height:1.8;text-align:center}
+#word-trl{font-size:.9rem;color:#8BA0C4;font-style:italic;text-align:center}
+#word-tr{font-size:.86rem;color:#F2E2B8;text-align:center;margin-top:2px}
+#letter-strip{padding:9px 12px;border-bottom:1px solid rgba(255,255,255,.05)}
+#strip-label{font-size:.64rem;color:#4A5868;margin-bottom:5px;text-transform:uppercase;letter-spacing:.08em}
+#letters-row{display:flex;gap:4px;direction:rtl;flex-wrap:wrap}
+.ltile{cursor:pointer;padding:6px 4px;border:1px solid rgba(255,255,255,.07);border-radius:5px;background:rgba(255,255,255,.02);transition:all .14s;text-align:center;min-width:36px;outline:none}
+.ltile:hover{background:rgba(201,151,58,.1);border-color:rgba(201,151,58,.32)}
+.ltile.sel{background:rgba(201,151,58,.18);border-color:#C9973A}
+.ltile-ar{font-size:1.3rem;line-height:1.55}
+.ltile-pos{font-size:.48rem;margin-top:1px}
+.ltile-name{font-size:.48rem;color:#4A5868}
+#letter-detail{padding:11px 13px}
+#letter-nav{display:flex;justify-content:space-between;margin-bottom:8px}
+.lc{font-size:.64rem;color:#4A5868;align-self:center}
+#letter-id{display:flex;gap:10px;align-items:center;padding:9px 11px;background:rgba(201,151,58,.05);border:1px solid rgba(201,151,58,.17);border-radius:7px;margin-bottom:7px}
+#letter-big{font-size:2.7rem;color:#E8C068;line-height:1.1;min-width:44px;text-align:center}
+.lname{font-size:.94rem;font-weight:600;color:#F2E2B8}
+.lname-ar{font-size:.9rem;color:#C9973A}
+.lph{font-size:.74rem;color:#8BA0C4;margin-top:1px}
+.posbadge{display:inline-block;margin-top:3px;padding:2px 6px;border-radius:4px;font-size:.64rem;font-weight:600}
+.lvowel{font-size:.76rem;color:#B8AADE;background:rgba(107,82,153,.07);border:1px solid rgba(107,82,153,.15);border-radius:5px;padding:5px 9px;margin-bottom:7px}
+.lnote{font-size:.74rem;color:#7EC8B8;background:rgba(27,138,122,.07);border:1px solid rgba(27,138,122,.14);border-radius:5px;padding:5px 9px;margin-bottom:7px}
+#forms-label{font-size:.63rem;color:#4A5868;margin-bottom:5px;text-transform:uppercase;letter-spacing:.07em}
+#forms-row{display:flex;gap:5px;flex-wrap:wrap}
+.fcard{padding:9px 6px;border-radius:8px;text-align:center;border:1px solid rgba(255,255,255,.07);flex:1;min-width:58px}
+.fcard-pos{font-size:.56rem;font-weight:600;text-transform:uppercase;margin-bottom:3px}
+.fcard-ar{font-size:1.75rem;color:#C4B074;line-height:1.55}
+.fcard-ar.hi{color:#E8C068}
+.fcard-arl{font-size:.6rem;color:#4A5868}
+.fcard-badge{font-size:.5rem;margin-top:2px;font-weight:600}
+#tajwid-in-detail{margin-top:9px;padding-top:9px;border-top:1px solid rgba(255,255,255,.05)}
+.tjd-label{font-size:.63rem;color:#4A5868;text-transform:uppercase;letter-spacing:.07em;margin-bottom:5px}
+.trule{display:flex;align-items:flex-start;gap:7px;padding:6px 8px;border-radius:6px;margin-bottom:5px}
+.trule-icon{font-size:.95rem;min-width:18px;text-align:center;margin-top:1px}
+.trule-name{font-size:.78rem;font-weight:600;line-height:1.2}
+.trule-name-ar{font-size:.75rem;margin-top:1px}
+.trule-desc{font-size:.71rem;color:#8BA0C4;margin-top:2px;line-height:1.35}
+.nbtn{padding:5px 11px;border:1px solid rgba(201,151,58,.3);border-radius:5px;background:rgba(201,151,58,.06);color:#C9973A;cursor:pointer;font-family:Georgia,serif;font-size:.8rem;transition:all .14s}
+.nbtn:hover{background:rgba(201,151,58,.14)}
+.nbtn:disabled{opacity:.25;cursor:default}
+
+/* ── ALPHABET ── */
+#alpha-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:8px}
+.lcard{background:rgba(255,255,255,.022);border:1px solid rgba(201,151,58,.15);border-radius:9px;padding:10px;text-align:center;transition:all .2s}
+.lcard:hover{border-color:rgba(201,151,58,.38);transform:translateY(-2px)}
+.lcard-main{font-size:2rem;color:#E8C068;line-height:1.65;margin-bottom:3px}
+.lcard-name{font-size:.85rem;font-weight:600;color:#F2E2B8}
+.lcard-name-ar{font-size:.8rem;color:#C9973A;margin-bottom:2px}
+.lcard-ph{font-size:.69rem;color:#8BA0C4;font-style:italic;margin-bottom:5px}
+.lcard-forms{display:flex;justify-content:center;gap:3px;padding-top:5px;border-top:1px solid rgba(255,255,255,.05)}
+.lf-ar{font-size:.9rem;line-height:1.65}
+.lf-lbl{font-size:.43rem;color:#4A5868;text-transform:uppercase}
+.lcard-note{font-size:.55rem;color:#4A8870;margin-top:3px;font-style:italic;line-height:1.3}
+
+/* ── DIACRITICS ── */
+#dia-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:9px;margin-bottom:16px}
+.dcard{border-radius:10px;padding:14px;text-align:center;border:1px solid rgba(255,255,255,.07)}
+.dcard-ex{font-size:3rem;line-height:1.55;margin-bottom:5px}
+.dcard-name{font-size:.9rem;font-weight:600;color:#F2E2B8}
+.dcard-name-ar{font-size:.85rem;color:#C9973A;margin-bottom:3px}
+.dcard-desc{font-size:.78rem;color:#8BA0C4;margin-bottom:3px;font-weight:600}
+.dcard-detail{font-size:.71rem;color:#4A5868;font-style:italic;margin-bottom:6px}
+.dcard-exbox{border-radius:5px;padding:5px;font-size:.85rem;color:#E8C068}
+
+/* ── TAJWID TAB ── */
+#tajwid-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:10px}
+.tjcard{background:rgba(255,255,255,.022);border-radius:11px;padding:14px;border:1px solid rgba(255,255,255,.07)}
+.tjcard-head{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.tjcard-icon{font-size:1.4rem;min-width:30px;text-align:center}
+.tjcard-name{font-size:.92rem;font-weight:600;color:#F2E2B8}
+.tjcard-name-ar{font-size:.88rem}
+.tjcard-desc{font-size:.8rem;color:#8BA0C4;margin-bottom:8px;line-height:1.45}
+.tjcard-letters{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:7px}
+.tjcard-letter{font-size:1.1rem;padding:2px 7px;border-radius:4px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.tjcard-ex{padding:7px 9px;border-radius:6px;font-size:.8rem;line-height:1.45}
+
+/* ── QUIZ ── */
+#quiz-wrap{max-width:600px;margin:0 auto}
+.quiz-card{background:rgba(255,255,255,.022);border:1px solid rgba(201,151,58,.2);border-radius:14px;overflow:hidden}
+.quiz-header{padding:12px 16px;background:linear-gradient(135deg,rgba(201,151,58,.09),rgba(27,138,122,.04));border-bottom:1px solid rgba(255,255,255,.06);text-align:center}
+.quiz-score-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:.75rem;color:#8BA0C4}
+.quiz-score-good{color:#1B8A7A;font-weight:600}
+.quiz-score-bad{color:#C05050;font-weight:600}
+.quiz-body{padding:20px 16px}
+.quiz-question-label{font-size:.7rem;color:#8BA0C4;text-transform:uppercase;letter-spacing:.07em;text-align:center;margin-bottom:10px}
+.quiz-big-letter{font-size:5rem;color:#E8C068;text-align:center;line-height:1.4;padding:15px 0;direction:rtl;font-family:'Noto Naskh Arabic','Traditional Arabic',serif}
+.quiz-big-word{font-size:3.2rem;color:#E8C068;text-align:center;line-height:1.7;padding:12px 0;direction:rtl;font-family:'Noto Naskh Arabic','Traditional Arabic',serif}
+.quiz-choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.qchoice{padding:10px 8px;border:1px solid rgba(201,151,58,.2);border-radius:8px;background:rgba(255,255,255,.03);cursor:pointer;text-align:center;transition:all .18s;outline:none}
+.qchoice:hover:not(:disabled){background:rgba(201,151,58,.1);border-color:rgba(201,151,58,.4)}
+.qchoice .qc-ar{font-size:1.3rem;color:#F2E2B8;line-height:1.6;display:block}
+.qchoice .qc-fr{font-size:.72rem;color:#8BA0C4}
+.qchoice.correct{background:rgba(27,138,122,.18);border-color:#1B8A7A;color:#1B8A7A}
+.qchoice.wrong{background:rgba(192,80,80,.1);border-color:#C05050;color:#C05050}
+.qchoice:disabled{cursor:default}
+.quiz-feedback{margin-top:12px;padding:10px 12px;border-radius:7px;font-size:.83rem;text-align:center;min-height:40px}
+.quiz-fb-ok{background:rgba(27,138,122,.1);border:1px solid rgba(27,138,122,.2);color:#7EC8B8}
+.quiz-fb-ko{background:rgba(192,80,80,.08);border:1px solid rgba(192,80,80,.18);color:#E07878}
+.quiz-next-btn{display:block;margin:12px auto 0;padding:9px 24px;border-radius:8px;border:1px solid rgba(201,151,58,.35);background:rgba(201,151,58,.1);color:#C9973A;cursor:pointer;font-size:.88rem;transition:all .15s}
+.quiz-next-btn:hover{background:rgba(201,151,58,.2)}
+.quiz-end{text-align:center;padding:30px 20px}
+.quiz-end-score{font-size:2.5rem;color:#E8C068;margin-bottom:8px}
+.quiz-end-label{font-size:.95rem;color:#8BA0C4;margin-bottom:16px}
+.quiz-restart-btn{padding:10px 22px;border-radius:8px;border:1px solid rgba(201,151,58,.35);background:rgba(201,151,58,.12);color:#C9973A;cursor:pointer;font-size:.9rem;margin:5px}
+.quiz-type-toggle{display:flex;justify-content:center;gap:8px;margin-bottom:14px}
+.qtt{padding:6px 14px;border-radius:16px;border:1px solid rgba(201,151,58,.2);background:transparent;color:rgba(242,226,184,.44);cursor:pointer;font-size:.8rem;transition:all .18s}
+.qtt.on{background:rgba(201,151,58,.15);border-color:#C9973A;color:#E8C068}
+
+/* Word quiz letter tiles */
+.wq-tiles{display:flex;gap:6px;direction:rtl;flex-wrap:wrap;justify-content:center;margin:12px 0}
+.wq-tile{padding:8px 10px;border:1px solid rgba(201,151,58,.25);border-radius:7px;background:rgba(255,255,255,.03);cursor:pointer;text-align:center;min-width:46px;transition:all .15s;outline:none}
+.wq-tile:hover:not(:disabled){background:rgba(201,151,58,.1);border-color:rgba(201,151,58,.4)}
+.wq-tile:disabled{cursor:default;opacity:.5}
+.wq-tile.used{opacity:.25;cursor:not-allowed}
+.wq-tile.correct-tile{background:rgba(27,138,122,.18);border-color:#1B8A7A}
+.wq-tile.wrong-tile{background:rgba(192,80,80,.1);border-color:#C05050}
+.wq-answer-slots{display:flex;gap:5px;direction:rtl;flex-wrap:wrap;justify-content:center;margin:10px 0;min-height:52px;align-items:center}
+.wq-slot{width:46px;height:46px;border:1px dashed rgba(201,151,58,.2);border-radius:6px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.02)}
+.wq-slot.filled{border-color:#C9973A;background:rgba(201,151,58,.08)}
+.wq-slot-ar{font-size:1.3rem;color:#E8C068}
+.wq-progress{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+.wq-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.1)}
+.wq-dot.done-ok{background:#1B8A7A}
+.wq-dot.done-ko{background:#C05050}
+.wq-dot.cur{background:#C9973A;box-shadow:0 0 5px rgba(201,151,58,.5)}
+
+/* ── RÉVISION ── */
+#rev-wrap{max-width:600px;margin:0 auto}
+.rev-card{background:rgba(255,255,255,.022);border:1px solid rgba(201,151,58,.2);border-radius:14px;overflow:hidden}
+.rev-header{padding:11px 14px;background:linear-gradient(135deg,rgba(201,151,58,.09),rgba(27,138,122,.04));border-bottom:1px solid rgba(255,255,255,.06);text-align:center}
+.rev-body{padding:20px 16px}
+.rev-word-ar{font-size:3.5rem;color:#E8C068;text-align:center;line-height:1.7;direction:rtl;font-family:'Noto Naskh Arabic','Traditional Arabic',serif}
+.rev-trl{font-size:.95rem;color:#8BA0C4;font-style:italic;text-align:center;margin-top:4px}
+.rev-reveal-btn{display:block;margin:16px auto 0;padding:8px 22px;border-radius:7px;border:1px solid rgba(201,151,58,.3);background:rgba(201,151,58,.07);color:#C9973A;cursor:pointer;font-size:.86rem}
+.rev-reveal-btn:hover{background:rgba(201,151,58,.15)}
+.rev-answer{margin-top:14px;padding:12px;background:rgba(255,255,255,.02);border-radius:8px;border:1px solid rgba(255,255,255,.06)}
+.rev-letters{display:flex;gap:5px;direction:rtl;flex-wrap:wrap;justify-content:center;margin-bottom:10px}
+.rev-letter-tile{padding:6px 8px;border-radius:6px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);text-align:center;min-width:42px}
+.rev-lt-ar{font-size:1.2rem;color:#F2E2B8;line-height:1.5}
+.rev-lt-pos{font-size:.5rem;margin-top:1px}
+.rev-lt-name{font-size:.5rem;color:#4A5868}
+.rev-self-eval{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.rev-ok-btn{padding:9px 20px;border-radius:7px;border:1px solid rgba(27,138,122,.35);background:rgba(27,138,122,.1);color:#1B8A7A;cursor:pointer;font-size:.88rem}
+.rev-ok-btn:hover{background:rgba(27,138,122,.2)}
+.rev-ko-btn{padding:9px 20px;border-radius:7px;border:1px solid rgba(192,80,80,.25);background:rgba(192,80,80,.06);color:#C07878;cursor:pointer;font-size:.88rem}
+.rev-ko-btn:hover{background:rgba(192,80,80,.14)}
+.rev-counter{font-size:.7rem;color:#4A5868;text-align:center;margin-bottom:10px}
+.rev-empty{text-align:center;padding:40px 20px;color:#4A5868}
+.rev-empty-big{font-size:2.5rem;margin-bottom:10px}
+
+/* ── HUNT EXERCISE ── */
+.hunt-target{background:rgba(201,151,58,.07);border:1px solid rgba(201,151,58,.25);border-radius:12px;padding:14px;text-align:center;margin-bottom:14px}
+.hunt-letter{font-size:5rem;color:#E8C068;line-height:1.3;direction:rtl;font-family:'Noto Naskh Arabic','Traditional Arabic',serif}
+.hunt-counter{font-size:.78rem;color:#8BA0C4;margin-top:4px}
+.hunt-words{display:flex;flex-wrap:wrap;direction:rtl;gap:5px;justify-content:center;margin:10px 0}
+.hwbtn{cursor:pointer;padding:5px 10px;border:1px solid rgba(201,151,58,.15);border-radius:7px;background:rgba(255,255,255,.03);color:#F2E2B8;font-size:1.28rem;line-height:1.85;transition:all .18s;outline:none;font-family:'Noto Naskh Arabic','Traditional Arabic',serif}
+.hwbtn:hover:not(:disabled){background:rgba(201,151,58,.12);border-color:rgba(201,151,58,.4)}
+.hwbtn.found{background:rgba(27,138,122,.18);border-color:#1B8A7A;color:#7EC8B8;cursor:default}
+.hwbtn.wrong-flash{background:rgba(192,80,80,.12);border-color:#C05050}
+.hwbtn:disabled{cursor:default}
+.hunt-form-hint{font-size:.65rem;color:#1B8A7A;display:block;text-align:center;margin-top:2px}
+/* ── POSITION EXERCISE ── */
+.pos-word-display{font-size:2.8rem;text-align:center;line-height:1.8;padding:14px 10px;direction:rtl;font-family:'Noto Naskh Arabic','Traditional Arabic',serif}
+.pos-choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.pqchoice{padding:11px 8px;border:1px solid rgba(201,151,58,.2);border-radius:8px;background:rgba(255,255,255,.03);cursor:pointer;text-align:center;transition:all .16s;outline:none;font-size:.88rem;color:#F2E2B8}
+.pqchoice:hover:not(:disabled){background:rgba(201,151,58,.1);border-color:rgba(201,151,58,.4)}
+.pqchoice.correct{background:rgba(27,138,122,.18);border-color:#1B8A7A;color:#7EC8B8}
+.pqchoice.wrong{background:rgba(192,80,80,.1);border-color:#C05050;color:#E07878}
+.pqchoice:disabled{cursor:default}
+.pos-hint{font-size:.72rem;color:#8BA0C4;text-align:center;margin-bottom:10px}
+/* ── SAME LETTER EXERCISE ── */
+.sl-instruction{font-size:.8rem;color:#8BA0C4;text-align:center;margin-bottom:12px;line-height:1.5}
+.sl-choices{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.slchoice{padding:14px 6px;border:1px solid rgba(201,151,58,.2);border-radius:9px;background:rgba(255,255,255,.03);cursor:pointer;text-align:center;transition:all .16s;outline:none}
+.slchoice:hover:not(:disabled){background:rgba(201,151,58,.1);border-color:rgba(201,151,58,.4)}
+.slchoice.correct{background:rgba(27,138,122,.18);border-color:#1B8A7A}
+.slchoice.wrong{background:rgba(192,80,80,.1);border-color:#C05050}
+.slchoice:disabled{cursor:default}
+.slc-ar{font-size:2.4rem;color:#F2E2B8;line-height:1.5;font-family:'Noto Naskh Arabic','Traditional Arabic',serif;direction:rtl;display:block}
+.slc-pos{font-size:.58rem;color:#8BA0C4;margin-top:3px;display:block}
+.slc-word{font-size:.56rem;color:#4A5868;margin-top:1px;display:block;font-family:'Noto Naskh Arabic','Traditional Arabic',serif;direction:rtl}
+
+/* ── DASHBOARD ── */
+#dash-wrap{}
+.dash-global{background:rgba(255,255,255,.022);border:1px solid rgba(201,151,58,.2);border-radius:12px;padding:16px;margin-bottom:14px;text-align:center}
+.dash-global-title{font-size:.78rem;color:#8BA0C4;margin-bottom:10px;text-transform:uppercase;letter-spacing:.07em}
+.dash-global-num{font-size:2.8rem;color:#E8C068;line-height:1.1}
+.dash-global-sub{font-size:.75rem;color:#4A5868;margin-top:3px}
+.dash-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:14px}
+.dash-scard{background:rgba(255,255,255,.022);border:1px solid rgba(255,255,255,.07);border-radius:11px;padding:14px}
+.dash-scard-title{font-size:.8rem;color:#C9973A;font-weight:600;margin-bottom:3px}
+.dash-scard-ar{font-size:.88rem;color:#C9973A;direction:rtl;margin-bottom:8px}
+.dash-stat-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.dash-stat-label{font-size:.72rem;color:#8BA0C4}
+.dash-stat-val{font-size:.78rem;color:#F2E2B8;font-weight:600}
+.dash-mini-bar-bg{height:4px;background:rgba(255,255,255,.06);border-radius:2px;overflow:hidden;margin-top:3px}
+.dash-mini-bar{height:100%;background:linear-gradient(90deg,#1B8A7A,#C9973A);border-radius:2px;transition:width .5s}
+.dash-quiz-row{display:flex;gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.05)}
+.dash-quiz-stat{flex:1;text-align:center;padding:6px;background:rgba(255,255,255,.02);border-radius:6px}
+.dash-quiz-n{font-size:1.1rem;font-weight:600}
+.dash-quiz-l{font-size:.6rem;color:#4A5868;margin-top:1px}
+.dash-letters-seen{margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.05)}
+.dash-letters-title{font-size:.62rem;color:#4A5868;text-transform:uppercase;margin-bottom:5px}
+.dash-letter-chips{display:flex;flex-wrap:wrap;gap:3px;direction:rtl}
+.dlchip{font-size:.85rem;padding:2px 6px;border-radius:4px;border:1px solid rgba(255,255,255,.08);color:#F2E2B8;background:rgba(255,255,255,.03)}
+
+.section-label{text-align:center;margin-bottom:11px;color:#8BA0C4;font-size:.82rem}
+.section-sub{display:block;font-size:.7rem;color:#4A5868;margin-top:2px}
+#pos-legend{display:flex;justify-content:center;gap:8px;margin-bottom:11px;flex-wrap:wrap}
+.pos-badge{font-size:.67rem;padding:2px 8px;border-radius:10px}
+#madd-box{background:rgba(255,255,255,.022);border:1px solid rgba(201,151,58,.17);border-radius:10px;padding:12px}
+#madd-title{font-size:.8rem;color:#C9973A;font-weight:600;margin-bottom:9px;text-align:center}
+#madd-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;text-align:center}
+.madd-cell{padding:8px 4px;background:rgba(255,255,255,.02);border-radius:6px;border:1px solid rgba(255,255,255,.05)}
+.madd-lbl{font-size:.63rem;font-weight:600;margin-bottom:4px}
+.madd-s{font-size:1.05rem;color:#8BA0C4;line-height:1.65}
+.madd-l{font-size:1.05rem;color:#E8C068;line-height:1.65}
+.madd-sep{width:1px;height:8px;background:rgba(201,151,58,.2);margin:2px auto}
+.madd-t{font-size:.54rem;color:#4A5868}
+#tajwid-note{margin-top:10px;padding:9px 11px;background:rgba(201,151,58,.04);border:1px solid rgba(201,151,58,.17);border-radius:7px;font-size:.77rem;color:#8BA0C4;line-height:1.55}
+</style>
+</head>
+<body>
+
+<div id="header">
+  <div class="ar" id="title-ar">تَعَلَّمُ قِرَاءَةَ الْقُرْآنِ الْكَرِيمِ</div>
+  <div id="title-fr">Programme d'apprentissage de la lecture du Saint Coran</div>
+  <div id="subtitle">17 sourates du Juz' 'Amma · 28 lettres couvertes · Méthode lettre par lettre</div>
+</div>
+
+<!-- FILIÈRE SELECTOR -->
+<div id="filiere-bar" style="display:flex;justify-content:center;align-items:center;gap:10px;padding:6px 12px;background:rgba(27,138,122,.06);border-bottom:1px solid rgba(27,138,122,.14);flex-wrap:wrap">
+  <span style="font-size:.73rem;color:#8BA0C4">Filière :</span>
+  <button id="fbA" class="fbtn on" onclick="setFiliere('A',this)">Filière A — Arabe</button>
+  <button id="fbB" class="fbtn" onclick="setFiliere('B',this)">Filière B — Générale</button>
+  <span id="filiere-note" style="font-size:.68rem;color:#4A5868;margin-left:6px"></span>
+</div>
+
+<div id="surah-nav" style="max-height:120px;overflow-y:auto">
+  <button class="snav on" onclick="selectSurah('fatiha',this)"><span class="snav-ar ar">الفَاتِحَة</span><span class="snav-fr">Al-Fâtiha</span><span class="snav-num">S. 1</span></button>
+  <button class="snav" onclick="selectSurah('tariq',this)"><span class="snav-ar ar">الطَّارِق</span><span class="snav-fr">At-Târiq ✂</span><span class="snav-num">S. 86</span></button>
+  <button class="snav" onclick="selectSurah('ghashiyah',this)"><span class="snav-ar ar">الغَاشِيَة</span><span class="snav-fr">Al-Ghâshiyah ✂</span><span class="snav-num">S. 88</span></button>
+  <button class="snav" onclick="selectSurah('fajr',this)"><span class="snav-ar ar">الفَجْر</span><span class="snav-fr">Al-Fajr ✂</span><span class="snav-num">S. 89</span></button>
+  <button class="snav" onclick="selectSurah('duha',this)"><span class="snav-ar ar">الضُّحَى</span><span class="snav-fr">Ad-Duhâ</span><span class="snav-num">S. 93</span></button>
+  <button class="snav" onclick="selectSurah('sharh',this)"><span class="snav-ar ar">الشَّرح</span><span class="snav-fr">Ash-Sharh</span><span class="snav-num">S. 94</span></button>
+  <button class="snav" onclick="selectSurah('tin',this)"><span class="snav-ar ar">التِّين</span><span class="snav-fr">At-Tîn</span><span class="snav-num">S. 95</span></button>
+  <button class="snav" onclick="selectSurah('qadr',this)"><span class="snav-ar ar">القَدر</span><span class="snav-fr">Al-Qadr</span><span class="snav-num">S. 97</span></button>
+  <button class="snav" id="snav-bayyinah" onclick="selectSurah('bayyinah',this)"><span class="snav-ar ar">البَيِّنَة</span><span class="snav-fr">Al-Bayyinah</span><span class="snav-num">S. 98</span></button>
+  <button class="snav" onclick="selectSurah('zalzalah',this)"><span class="snav-ar ar">الزَّلزَلَة</span><span class="snav-fr">Az-Zalzalah</span><span class="snav-num">S. 99</span></button>
+  <button class="snav" onclick="selectSurah('asr',this)"><span class="snav-ar ar">العَصر</span><span class="snav-fr">Al-'Asr</span><span class="snav-num">S. 103</span></button>
+  <button class="snav" onclick="selectSurah('kawthar',this)"><span class="snav-ar ar">الكَوثَر</span><span class="snav-fr">Al-Kawthar</span><span class="snav-num">S. 108</span></button>
+  <button class="snav" onclick="selectSurah('kafirun',this)"><span class="snav-ar ar">الكَافِرُون</span><span class="snav-fr">Al-Kâfirûn</span><span class="snav-num">S. 109</span></button>
+  <button class="snav" onclick="selectSurah('masad',this)"><span class="snav-ar ar">المَسَد</span><span class="snav-fr">Al-Masad</span><span class="snav-num">S. 111</span></button>
+  <button class="snav" onclick="selectSurah('ikhlas',this)"><span class="snav-ar ar">الإِخْلاَص</span><span class="snav-fr">Al-Ikhlâs</span><span class="snav-num">S. 112</span></button>
+  <button class="snav" onclick="selectSurah('falaq',this)"><span class="snav-ar ar">الفَلَق</span><span class="snav-fr">Al-Falaq</span><span class="snav-num">S. 113</span></button>
+  <button class="snav" onclick="selectSurah('nas',this)"><span class="snav-ar ar">النَّاس</span><span class="snav-fr">An-Nâs</span><span class="snav-num">S. 114</span></button>
+</div>
+
+<div id="progress-wrap">
+  <div id="progress-labels"><span id="progress-surah-name">Al-Fâtiha</span><span id="progress-text">0 / 29 mots — 0%</span></div>
+  <div id="progress-bar-bg"><div id="progress-bar"></div></div>
+</div>
+
+<div id="tabs">
+  <button class="tab on"  onclick="showTab('sourate',this)">📖 Sourate</button>
+  <button class="tab"     onclick="showTab('quiz',this)">🎯 Quiz</button>
+  <button class="tab"     onclick="showTab('revision',this)">🔄 Révision</button>
+  <button class="tab"     onclick="showTab('dashboard',this)">📊 Bilan</button>
+  <button class="tab"     onclick="showTab('letters',this)">ح Alphabet</button>
+  <button class="tab"     onclick="showTab('diacritics',this)">◌ Voyelles</button>
+  <button class="tab"     onclick="showTab('tajwid',this)">✦ Tajwîd</button>
+</div>
+
+<div id="content">
+
+  <!-- TAB SOURATE -->
+  <div id="tab-sourate">
+    <div class="tip">💡 Touchez un <strong>mot</strong> pour décomposer ses lettres · les <strong>points colorés</strong> indiquent les règles de tajwîd · Explorez tous les mots avant de passer au <strong>Quiz</strong></div>
+    <div id="fatiha-layout">
+      <div id="fatiha-col"></div>
+      <div id="detail-col">
+        <div class="detail-empty" id="detail-empty">
+          <div class="ar" style="font-size:1.7rem;color:rgba(201,151,58,.15);margin-bottom:10px;line-height:2">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+          <div style="color:#4A5868;font-size:.9rem">Touchez un mot pour explorer ses lettres</div>
+        </div>
+        <div id="detail-panel"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB QUIZ -->
+  <div id="tab-quiz" style="display:none">
+    <div id="quiz-wrap">
+      <div class="quiz-type-toggle" style="flex-wrap:wrap">
+        <button class="qtt on" onclick="setQuizType('letter',this)">🔤 Identifier</button>
+        <button class="qtt"    onclick="setQuizType('word',this)">🔧 Reconstituer</button>
+        <button class="qtt"    onclick="setQuizType('hunt',this)">🔍 Chasse</button>
+        <button class="qtt"    onclick="setQuizType('position',this)">📍 Position</button>
+        <button class="qtt"    onclick="setQuizType('sameletter',this)">🔎 Même lettre</button>
+      </div>
+      <div id="quiz-desc" style="text-align:center;font-size:.74rem;color:#8BA0C4;margin-bottom:10px;padding:0 10px;min-height:18px"></div>
+      <div id="quiz-content"></div>
+    </div>
+  </div>
+
+  <!-- TAB RÉVISION -->
+  <div id="tab-revision" style="display:none">
+    <div id="rev-wrap"><div id="rev-content"></div></div>
+  </div>
+
+  <!-- TAB BILAN -->
+  <div id="tab-dashboard" style="display:none">
+    <div id="dash-wrap"><div id="dash-content"></div></div>
+  </div>
+
+  <!-- TAB ALPHABET -->
+  <div id="tab-letters" style="display:none">
+    <div class="section-label">Alphabet arabe — toutes les lettres des 4 sourates<span class="section-sub">4 formes positionnelles pour chaque lettre</span></div>
+    <div id="pos-legend">
+      <span class="pos-badge" style="background:rgba(201,151,58,.18);color:#C9973A;border:1px solid rgba(201,151,58,.4)">● Isolée</span>
+      <span class="pos-badge" style="background:rgba(27,138,122,.18);color:#1B8A7A;border:1px solid rgba(27,138,122,.4)">● Initiale</span>
+      <span class="pos-badge" style="background:rgba(139,111,192,.18);color:#8B6FC0;border:1px solid rgba(139,111,192,.4)">● Médiane</span>
+      <span class="pos-badge" style="background:rgba(45,125,179,.18);color:#2D7DB3;border:1px solid rgba(45,125,179,.4)">● Finale</span>
+    </div>
+    <div id="alpha-grid"></div>
+  </div>
+
+  <!-- TAB VOYELLES -->
+  <div id="tab-diacritics" style="display:none">
+    <div class="section-label"><span class="ar" style="font-size:.98rem;color:#C9973A;display:block;margin-bottom:2px">الْحَرَكَات</span>Les signes de voyellation</div>
+    <div id="dia-grid"></div>
+    <div id="madd-box">
+      <div id="madd-title">Voyelles brèves ↔ Voyelles longues (madd)</div>
+      <div id="madd-grid">
+        <div class="madd-cell"><div class="madd-lbl" style="color:#C9973A">Son A</div><div class="ar madd-s">بَ</div><div class="madd-t">ba — bref</div><div class="madd-sep"></div><div class="ar madd-l">بَا</div><div class="madd-t" style="color:#5A9870">bā — long</div></div>
+        <div class="madd-cell"><div class="madd-lbl" style="color:#2D7DB3">Son I</div><div class="ar madd-s">بِ</div><div class="madd-t">bi — bref</div><div class="madd-sep"></div><div class="ar madd-l">بِي</div><div class="madd-t" style="color:#5A9870">bī — long</div></div>
+        <div class="madd-cell"><div class="madd-lbl" style="color:#1B8A7A">Son U</div><div class="ar madd-s">بُ</div><div class="madd-t">bu — bref</div><div class="madd-sep"></div><div class="ar madd-l">بُو</div><div class="madd-t" style="color:#5A9870">bū — long</div></div>
+      </div>
+      <div id="tajwid-note"><strong style="color:#C9973A">Principe :</strong> une voyelle longue (madd) se tient <span style="color:#E8C068">2 temps</span> — voyelle brève + lettre de prolongation <span class="ar" style="color:#E8C068;font-size:.98rem"> ا،و،ي</span></div>
+    </div>
+  </div>
+
+  <!-- TAB TAJWID -->
+  <div id="tab-tajwid" style="display:none">
+    <div class="section-label"><span class="ar" style="font-size:.98rem;color:#C9973A;display:block;margin-bottom:2px">أَحْكَامُ التَّجْوِيد</span>Les règles de base du tajwîd</div>
+    <div id="tajwid-grid"></div>
+  </div>
+
+</div>
+
+<script>
+// ══════════════════════════════
+//  DONNÉES DE BASE
+// ══════════════════════════════
+const PC={isolated:'#C9973A',initial:'#1B8A7A',medial:'#8B6FC0',final:'#2D7DB3'};
+const PL={isolated:{fr:'Isolée',ar:'مُفْرَدة'},initial:{fr:'Initiale',ar:'أَوَّلية'},medial:{fr:'Médiane',ar:'وُسْطى'},final:{fr:'Finale',ar:'أَخِيرة'}};
+const LETTERS={
+  'ا':{name:'Alif',  nameAr:'أَلِف',ph:'â / a',            forms:{isolated:'ا',initial:'ا', medial:'ـا', final:'ـا' },note:'Ne se connecte pas vers la gauche'},
+  'ب':{name:'Bâ',   nameAr:'بَاء', ph:'b',                forms:{isolated:'ب',initial:'بـ',medial:'ـبـ',final:'ـب' }},
+  'ت':{name:'Tâ',   nameAr:'تَاء', ph:'t',                forms:{isolated:'ت',initial:'تـ',medial:'ـتـ',final:'ـت' }},
+  'ث':{name:'Thâ',  nameAr:'ثَاء', ph:'th',               forms:{isolated:'ث',initial:'ثـ',medial:'ـثـ',final:'ـث' }},
+  'ج':{name:'Jîm',  nameAr:'جِيم', ph:'j',                forms:{isolated:'ج',initial:'جـ',medial:'ـجـ',final:'ـج' },note:'Lettre de qalqala'},
+  'ح':{name:'Ḥâ',   nameAr:'حَاء', ph:'ḥ — gutturale sourde',forms:{isolated:'ح',initial:'حـ',medial:'ـحـ',final:'ـح' },note:'Son guttural sourd, sans équivalent en français'},
+  'خ':{name:'Khâ',  nameAr:'خَاء', ph:'kh',               forms:{isolated:'خ',initial:'خـ',medial:'ـخـ',final:'ـخ' }},
+  'د':{name:'Dâl',  nameAr:'دَال', ph:'d',                forms:{isolated:'د',initial:'د', medial:'ـد', final:'ـد' },note:'Ne se connecte pas vers la gauche'},
+  'ذ':{name:'Dhâl', nameAr:'ذَال', ph:'dh',               forms:{isolated:'ذ',initial:'ذ', medial:'ـذ', final:'ـذ' },note:'Ne se connecte pas vers la gauche'},
+  'ر':{name:'Râ',   nameAr:'رَاء', ph:'r',                forms:{isolated:'ر',initial:'ر', medial:'ـر', final:'ـر' },note:'Ne se connecte pas vers la gauche'},
+  'س':{name:'Sîn',  nameAr:'سِين', ph:'s',                forms:{isolated:'س',initial:'سـ',medial:'ـسـ',final:'ـس' }},
+  'ش':{name:'Shîn', nameAr:'شِين', ph:'sh',               forms:{isolated:'ش',initial:'شـ',medial:'ـشـ',final:'ـش' }},
+  'ص':{name:'Sâd',  nameAr:'صَاد', ph:'ṣ — s emphatique', forms:{isolated:'ص',initial:'صـ',medial:'ـصـ',final:'ـص' },note:'S prononcé avec la langue en arrière'},
+  'ض':{name:'Dâd',  nameAr:'ضَاد', ph:'ḍ — d emphatique', forms:{isolated:'ض',initial:'ضـ',medial:'ـضـ',final:'ـض' },note:"Lettre exclusive à l'arabe — langue du ḍâd"},
+  'ط':{name:'Ṭâ',   nameAr:'طَاء', ph:'ṭ — t emphatique', forms:{isolated:'ط',initial:'طـ',medial:'ـطـ',final:'ـط' }},
+  'ع':{name:'\u02BBAyn',nameAr:'عَين',ph:'ʿ — constriction glottale',forms:{isolated:'ع',initial:'عـ',medial:'ـعـ',final:'ـع' },note:'Son guttural sonore — gorge comprimée'},
+  'غ':{name:'Ghayn',nameAr:'غَين', ph:'gh — r grasseyé profond',forms:{isolated:'غ',initial:'غـ',medial:'ـغـ',final:'ـغ' }},
+  'ف':{name:'Fâ',   nameAr:'فَاء', ph:'f',                forms:{isolated:'ف',initial:'فـ',medial:'ـفـ',final:'ـف' }},
+  'ق':{name:'Qâf',  nameAr:'قَاف', ph:'q — k uvulaire',   forms:{isolated:'ق',initial:'قـ',medial:'ـقـ',final:'ـق' },note:'Lettre de qalqala — K au fond de la gorge'},
+  'ك':{name:'Kâf',  nameAr:'كَاف', ph:'k',                forms:{isolated:'ك',initial:'كـ',medial:'ـكـ',final:'ـك' }},
+  'ل':{name:'Lâm',  nameAr:'لاَم', ph:'l',                forms:{isolated:'ل',initial:'لـ',medial:'ـلـ',final:'ـل' }},
+  'م':{name:'Mîm',  nameAr:'مِيم', ph:'m',                forms:{isolated:'م',initial:'مـ',medial:'ـمـ',final:'ـم' }},
+  'ن':{name:'Nûn',  nameAr:'نُون', ph:'n',                forms:{isolated:'ن',initial:'نـ',medial:'ـنـ',final:'ـن' }},
+  'ه':{name:'Hâ',   nameAr:'هَاء', ph:'h — aspiré doux',  forms:{isolated:'ه',initial:'هـ',medial:'ـهـ',final:'ـه' },note:'H doux aspiré'},
+  'و':{name:'Wâw',  nameAr:'وَاو', ph:'w / û long',       forms:{isolated:'و',initial:'و', medial:'ـو', final:'ـو' },note:'Ne se connecte pas vers la gauche. w ou û long'},
+  'ي':{name:'Yâ',   nameAr:'يَاء', ph:'y / î long',       forms:{isolated:'ي',initial:'يـ',medial:'ـيـ',final:'ـي' },note:'y ou î long'},
+  'ة':{name:'Tâ marbûta',nameAr:'تَاء مَرْبُوطَة',ph:'h (pause) / t (liaison)',forms:{isolated:'ة',initial:'ة',medial:'ـة',final:'ـة'},note:'Toujours en fin de mot. h à la pause, t en liaison'},
+};
+const TAJWID={
+  qalqala:  {name:'Qalqala',       nameAr:'قَلْقَلَة',    col:'#E07840',icon:'◉',desc:'Son rebondissant produit par ق ط ب ج د avec sukûn ou en fin de mot.',letters:['ق','ط','ب','ج','د'],ex:'يَلِدْ →le دْ rebondit : "did"'},
+  lam_shams:{name:'Lam shamsiyya', nameAr:'لام شَمْسِيَّة',col:'#D4801A',icon:'☀',desc:'Le ل de ال s\'assimile à la lettre suivante si elle est solaire. Le ل disparaît, la lettre suivante est doublée.',letters:['ت','ث','د','ذ','ر','ز','س','ش','ص','ض','ط','ظ','ل','ن'],ex:'الرَّحْمَٰنِ → ar-raḥmān (ل disparaît, ر doublé)'},
+  lam_qamar:{name:'Lam qamariyya', nameAr:'لام قَمَرِيَّة', col:'#5BA8A0',icon:'☽',desc:'Le ل de ال se prononce clairement si la lettre suivante est lunaire.',letters:['ا','ب','ج','ح','خ','ع','غ','ف','ق','ك','م','ه','و','ي'],ex:'الْحَمْدُ → al-ḥamdu (ل se prononce clairement)'},
+  mad:      {name:'Madd tabii',    nameAr:'مَدّ طَبِيعِي', col:'#6A8A3A',icon:'—',desc:'Prolongation naturelle de 2 temps : fatha + ا, damma + و, kasra + ي.',letters:['ا','و','ي'],ex:'مَالِكِ → mā-liki (ا prolonge le a sur 2 temps)'},
+  idgham:   {name:'Idghâm',        nameAr:'إِدْغَام',     col:'#8B6FC0',icon:'↩',desc:'Le نْ ou tanwîn se fond dans la lettre suivante (ي ن م و ل ر), créant un doublement nasalisé.',letters:['ي','ن','م','و','ل','ر'],ex:'يَكُنْ لَّهُ → yakullahu (نْ fusionne avec ل)'},
+  ikhfa:    {name:'Ikhfâ',         nameAr:'إِخْفَاء',     col:'#2D7DB3',icon:'~',desc:'Le نْ ou tanwîn avant 15 lettres se prononce avec une légère nasalisation sans contact de langue.',letters:['ت','ث','ج','د','ذ','ز','س','ش','ص','ض','ط','ظ','ف','ق','ك'],ex:'مِنْ شَرِّ → min sharri (نْ se nasalise légèrement)'},
+};
+const W=(id,ar,trl,tr,ls,rules=[])=>({id,ar,trl,tr,ls,rules});
+const L=(k,p,d,s)=>({k,p,d,s});
+const SURAHS={
+  fatiha:{id:'fatiha',name:'Al-Fâtiha',nameAr:'الفَاتِحَة',num:1,verses:[
+    {v:1,label:'البسملة',tr:"Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux",words:[
+      W('f01','بِسْمِ','bismi','Au nom de',[L('ب','initial','kasra','bi'),L('س','medial','sukûn','s'),L('م','final','kasra','mi')],[]),
+      W('f02','اللَّهِ','allāhi','Allah',[L('ا','initial','—','al'),L('ل','medial','shaddah','ll'),L('ل','medial','fatha','lā'),L('ه','final','kasra','hi')],[]),
+      W('f03','الرَّحْمَٰنِ','ar-raḥmāni','le Tout Miséricordieux',[L('ا','initial','—','ar'),L('ل','medial','—','r'),L('ر','medial','shaddah+fatha','rra'),L('ح','medial','sukûn','ḥ'),L('م','medial','fatha','mā'),L('ن','final','kasra','ni')],['lam_shams','mad']),
+      W('f04','الرَّحِيمِ','ar-raḥīmi','le Très Miséricordieux',[L('ا','initial','—','ar'),L('ل','medial','—','r'),L('ر','medial','shaddah+fatha','rra'),L('ح','medial','kasra','ḥi'),L('ي','medial','sukûn','y'),L('م','final','kasra','mi')],['lam_shams','mad']),
+    ]},
+    {v:2,label:'الآية ٢',tr:'Louange à Allah, Seigneur des univers',words:[
+      W('f05','الْحَمْدُ','al-ḥamdu','Toute louange',[L('ا','initial','—','al'),L('ل','medial','sukûn','l'),L('ح','medial','fatha','ḥa'),L('م','medial','sukûn','m'),L('د','final','damma','du')],['lam_qamar']),
+      W('f06','لِلَّهِ','lillāhi','à Allah',[L('ل','initial','kasra','li'),L('ل','medial','shaddah+fatha','llā'),L('ه','final','kasra','hi')],[]),
+      W('f07','رَبِّ','rabbi','Seigneur de',[L('ر','initial','fatha','ra'),L('ب','final','shaddah+kasra','bbi')],['qalqala']),
+      W('f08','الْعَالَمِينَ',"al-'ālamīna",'les univers',[L('ا','initial','—','al'),L('ل','medial','sukûn','l'),L('ع','medial','fatha',"'a"),L('ا','medial','—','ā'),L('ل','medial','fatha','la'),L('م','medial','kasra','mi'),L('ي','medial','—','y'),L('ن','final','fatha','na')],['lam_qamar','mad']),
+    ]},
+    {v:3,label:'الآية ٣',tr:'le Tout Miséricordieux, le Très Miséricordieux',words:[
+      W('f09','الرَّحْمَٰنِ','ar-raḥmāni','le Tout Miséricordieux',[L('ا','initial','—','ar'),L('ل','medial','—','r'),L('ر','medial','shaddah+fatha','rra'),L('ح','medial','sukûn','ḥ'),L('م','medial','fatha','mā'),L('ن','final','kasra','ni')],['lam_shams','mad']),
+      W('f10','الرَّحِيمِ','ar-raḥīmi','le Très Miséricordieux',[L('ا','initial','—','ar'),L('ل','medial','—','r'),L('ر','medial','shaddah+fatha','rra'),L('ح','medial','kasra','ḥi'),L('ي','medial','—','y'),L('م','final','kasra','mi')],['lam_shams','mad']),
+    ]},
+    {v:4,label:'الآية ٤',tr:'Maître du Jour de la Rétribution',words:[
+      W('f11','مَالِكِ','māliki','Maître de',[L('م','initial','fatha','mā'),L('ا','medial','—','ā'),L('ل','medial','kasra','li'),L('ك','medial','kasra','ki'),L('ي','final','—','y')],['mad']),
+      W('f12','يَوْمِ','yawmi','le Jour',[L('ي','initial','fatha','ya'),L('و','medial','sukûn','w'),L('م','final','kasra','mi')],[]),
+      W('f13','الدِّينِ','ad-dīni','de la Rétribution',[L('ا','initial','—','ad'),L('ل','medial','—','d'),L('د','medial','shaddah+kasra','ddī'),L('ي','medial','—','y'),L('ن','final','kasra','ni')],['lam_shams','mad']),
+    ]},
+    {v:5,label:'الآية ٥',tr:"C'est Toi seul que nous adorons, Toi seul dont nous implorons le secours",words:[
+      W('f14','إِيَّاكَ','iyyāka',"C'est Toi seul que",[L('ا','initial','kasra','i'),L('ي','medial','shaddah+fatha','yyā'),L('ا','medial','—','ā'),L('ك','final','fatha','ka')],['mad']),
+      W('f15','نَعْبُدُ',"na'budu",'nous adorons',[L('ن','initial','fatha','na'),L('ع','medial','sukûn',"'"),L('ب','medial','damma','bu'),L('د','final','damma','du')],[]),
+      W('f16','وَإِيَّاكَ','wa-iyyāka',"et Toi seul",[L('و','initial','fatha','wa'),L('ا','medial','kasra','i'),L('ي','medial','shaddah+fatha','yyā'),L('ا','medial','—','ā'),L('ك','final','fatha','ka')],['mad']),
+      W('f17','نَسْتَعِينُ',"nasta'īnu",'nous implorons le secours',[L('ن','initial','fatha','na'),L('س','medial','sukûn','s'),L('ت','medial','fatha','ta'),L('ع','medial','kasra',"'i"),L('ي','medial','—','y'),L('ن','final','damma','nu')],['mad']),
+    ]},
+    {v:6,label:'الآية ٦',tr:'Guide-nous dans le droit chemin',words:[
+      W('f18','اهْدِنَا','ihdinā','Guide-nous',[L('ا','initial','—','ih'),L('ه','medial','sukûn','h'),L('د','medial','kasra','di'),L('ن','medial','fatha','nā'),L('ا','final','—','ā')],['mad']),
+      W('f19','الصِّرَاطَ','as-sirāta','le chemin',[L('ا','initial','—','as'),L('ل','medial','—','s'),L('ص','medial','shaddah+kasra','ssī'),L('ر','medial','fatha','rā'),L('ا','medial','—','ā'),L('ط','final','fatha','ta')],['lam_shams','mad']),
+      W('f20','الْمُسْتَقِيمَ','al-mustaqīma','droit',[L('ا','initial','—','al'),L('ل','medial','sukûn','l'),L('م','medial','damma','mu'),L('س','medial','sukûn','s'),L('ت','medial','fatha','ta'),L('ق','medial','kasra','qī'),L('ي','medial','—','y'),L('م','final','fatha','ma')],['lam_qamar','mad']),
+    ]},
+    {v:7,label:'الآية ٧',tr:"le chemin de ceux que Tu as comblés, non de ceux qui ont encouru Ta colère, ni des égarés",words:[
+      W('f21','صِرَاطَ','sirāta','chemin de',[L('ص','initial','kasra','si'),L('ر','medial','fatha','rā'),L('ا','medial','—','ā'),L('ط','final','fatha','ta')],['mad']),
+      W('f22','الَّذِينَ','alladhīna','ceux que',[L('ا','initial','—','al'),L('ل','medial','shaddah','ll'),L('ذ','medial','kasra','dhi'),L('ي','medial','—','y'),L('ن','final','fatha','na')],['lam_shams','mad']),
+      W('f23','أَنْعَمْتَ',"an'amta",'Tu as comblé de bienfaits',[L('ا','initial','fatha','a'),L('ن','medial','sukûn','n'),L('ع','medial','fatha',"'a"),L('م','medial','sukûn','m'),L('ت','final','fatha','ta')],[]),
+      W('f24','عَلَيْهِمْ',"'alayhim",'sur eux',[L('ع','initial','fatha',"'a"),L('ل','medial','fatha','la'),L('ي','medial','sukûn','y'),L('ه','medial','kasra','hi'),L('م','final','sukûn','m')],['mad']),
+      W('f25','غَيْرِ','ghayri','non pas ceux',[L('غ','initial','fatha','gha'),L('ي','medial','sukûn','y'),L('ر','final','kasra','ri')],['mad']),
+      W('f26','الْمَغْضُوبِ','al-maghdūbi','qui ont encouru la colère',[L('ا','initial','—','al'),L('ل','medial','sukûn','l'),L('م','medial','fatha','ma'),L('غ','medial','sukûn','gh'),L('ض','medial','damma','dū'),L('و','medial','—','w'),L('ب','final','kasra','bi')],['lam_qamar','mad']),
+      W('f27','عَلَيْهِمْ',"'alayhim",'sur eux',[L('ع','initial','fatha',"'a"),L('ل','medial','fatha','la'),L('ي','medial','sukûn','y'),L('ه','medial','kasra','hi'),L('م','final','sukûn','m')],['mad']),
+      W('f28','وَلَا','walā','ni',[L('و','initial','fatha','wa'),L('ل','medial','fatha','lā'),L('ا','final','—','ā')],['mad']),
+      W('f29','الضَّالِّينَ','ad-dāllīna','les égarés',[L('ا','initial','—','ad'),L('ل','medial','—','d'),L('ض','medial','shaddah+fatha','ddā'),L('ا','medial','—','ā'),L('ل','medial','shaddah+kasra','llī'),L('ي','medial','—','y'),L('ن','final','fatha','na')],['lam_shams','mad']),
+    ]},
+  ]},
+  ikhlas:{id:'ikhlas',name:'Al-Ikhlâs',nameAr:'الإِخْلاَص',num:112,verses:[
+    {v:1,label:'الآية ١',tr:"Dis : Il est Allah, l'Unique",words:[
+      W('i01','قُلْ','qul','Dis',[L('ق','initial','damma','qu'),L('ل','final','sukûn','l')],[]),
+      W('i02','هُوَ','huwa','Il',[L('ه','initial','damma','hu'),L('و','final','fatha','wa')],[]),
+      W('i03','اللَّهُ','allāhu','Allah',[L('ا','initial','—','al'),L('ل','medial','shaddah','ll'),L('ل','medial','fatha','lā'),L('ه','final','damma','hu')],[]),
+      W('i04','أَحَدٌ','ahadun',"l'Unique",[L('ا','initial','fatha','a'),L('ح','medial','fatha','ha'),L('د','final','tanwin fath','dun')],['qalqala']),
+    ]},
+    {v:2,label:'الآية ٢',tr:"Allah, l'Absolu dont tout dépend",words:[
+      W('i05','اللَّهُ','allāhu','Allah',[L('ا','initial','—','al'),L('ل','medial','shaddah','ll'),L('ل','medial','fatha','lā'),L('ه','final','damma','hu')],[]),
+      W('i06','الصَّمَدُ','as-samadu',"l'Absolu",[L('ا','initial','—','as'),L('ل','medial','—','s'),L('ص','medial','shaddah+fatha','ssa'),L('م','medial','fatha','ma'),L('د','final','damma','du')],['lam_shams','qalqala']),
+    ]},
+    {v:3,label:'الآية ٣',tr:"Il n'a pas engendré, et n'a pas été engendré",words:[
+      W('i07','لَمْ','lam','ne … pas',[L('ل','initial','fatha','la'),L('م','final','sukûn','m')],[]),
+      W('i08','يَلِدْ','yalid',"n'a engendré",[L('ي','initial','fatha','ya'),L('ل','medial','kasra','li'),L('د','final','sukûn','d')],['qalqala']),
+      W('i09','وَلَمْ','walam','et ne … pas',[L('و','initial','fatha','wa'),L('ل','medial','fatha','la'),L('م','final','sukûn','m')],[]),
+      W('i10','يُولَدْ','yūlad',"n'a été engendré",[L('ي','initial','damma','yū'),L('و','medial','—','w'),L('ل','medial','fatha','la'),L('د','final','sukûn','d')],['qalqala','mad']),
+    ]},
+    {v:4,label:'الآية ٤',tr:"Et il n'a pas d'égal",words:[
+      W('i11','وَلَمْ','walam','et ne … pas',[L('و','initial','fatha','wa'),L('ل','medial','fatha','la'),L('م','final','sukûn','m')],[]),
+      W('i12','يَكُن','yakun',"n'est",[L('ي','initial','fatha','ya'),L('ك','medial','damma','ku'),L('ن','final','sukûn','n')],['idgham']),
+      W('i13','لَّهُ','lahu','pour Lui',[L('ل','initial','shaddah+fatha','lla'),L('ه','final','damma','hu')],[]),
+      W('i14','كُفُوًا','kufuwan',"d'égal",[L('ك','initial','damma','ku'),L('ف','medial','damma','fu'),L('و','medial','—','w'),L('ا','final','tanwin fath','an')],[]),
+      W('i15','أَحَدٌ','ahadun',"d'équivalent",[L('ا','initial','fatha','a'),L('ح','medial','fatha','ha'),L('د','final','tanwin fath','dun')],['qalqala']),
+    ]},
+  ]},
+  falaq:{id:'falaq',name:'Al-Falaq',nameAr:'الفَلَق',num:113,verses:[
+    {v:1,label:'الآية ١',tr:"Dis : Je cherche protection auprès du Seigneur de l'aube",words:[
+      W('fa01','قُلْ','qul','Dis',[L('ق','initial','damma','qu'),L('ل','final','sukûn','l')],[]),
+      W('fa02','أَعُوذُ',"a'ūdhu",'je cherche protection',[L('ا','initial','fatha','a'),L('ع','medial','damma',"'ū"),L('و','medial','—','w'),L('ذ','final','damma','dhu')],['mad']),
+      W('fa03','بِرَبِّ','bi-rabbi','auprès du Seigneur de',[L('ب','initial','kasra','bi'),L('ر','medial','fatha','ra'),L('ب','final','shaddah+kasra','bbi')],['qalqala']),
+      W('fa04','الْفَلَقِ','al-falaqi',"l'aube",[L('ا','initial','—','al'),L('ل','medial','sukûn','l'),L('ف','medial','fatha','fa'),L('ل','medial','fatha','la'),L('ق','final','kasra','qi')],['lam_qamar','qalqala']),
+    ]},
+    {v:2,label:'الآية ٢',tr:"contre le mal de ce qu'Il a créé",words:[
+      W('fa05','مِن','min','contre',[L('م','initial','kasra','mi'),L('ن','final','sukûn','n')],['ikhfa']),
+      W('fa06','شَرِّ','sharri','le mal de',[L('ش','initial','fatha','sha'),L('ر','final','shaddah+kasra','rri')],[]),
+      W('fa07','مَا','mā','ce que',[L('م','initial','fatha','mā'),L('ا','final','—','ā')],['mad']),
+      W('fa08','خَلَقَ','khalaqa','Il a créé',[L('خ','initial','fatha','kha'),L('ل','medial','fatha','la'),L('ق','final','fatha','qa')],['qalqala']),
+    ]},
+    {v:3,label:'الآية ٣',tr:"et contre le mal de la nuit quand elle s'étend",words:[
+      W('fa09','وَمِن','wamin','et contre',[L('و','initial','fatha','wa'),L('م','medial','kasra','mi'),L('ن','final','sukûn','n')],['ikhfa']),
+      W('fa10','شَرِّ','sharri','le mal de',[L('ش','initial','fatha','sha'),L('ر','final','shaddah+kasra','rri')],[]),
+      W('fa11','غَاسِقٍ','ghāsiqin','la nuit sombre',[L('غ','initial','fatha','ghā'),L('ا','medial','—','ā'),L('س','medial','kasra','si'),L('ق','final','tanwin kasra','qin')],['mad','qalqala']),
+      W('fa12','إِذَا','idhā','quand',[L('ا','initial','kasra','i'),L('ذ','medial','fatha','dhā'),L('ا','final','—','ā')],['mad']),
+      W('fa13','وَقَبَ','waqaba',"elle s'étend",[L('و','initial','fatha','wa'),L('ق','medial','fatha','qa'),L('ب','final','fatha','ba')],['qalqala']),
+    ]},
+    {v:4,label:'الآية ٤',tr:'et contre le mal de celles qui soufflent sur les nœuds',words:[
+      W('fa14','وَمِن','wamin','et contre',[L('و','initial','fatha','wa'),L('م','medial','kasra','mi'),L('ن','final','sukûn','n')],['ikhfa']),
+      W('fa15','شَرِّ','sharri','le mal de',[L('ش','initial','fatha','sha'),L('ر','final','shaddah+kasra','rri')],[]),
+      W('fa16','النَّفَّاثَاتِ','an-naffāthāti','celles qui soufflent',[L('ا','initial','—','an'),L('ل','medial','—','n'),L('ن','medial','shaddah+fatha','nna'),L('ف','medial','shaddah+fatha','ffā'),L('ا','medial','—','ā'),L('ث','medial','fatha','thā'),L('ا','medial','—','ā'),L('ت','final','kasra','ti')],['lam_shams','mad']),
+      W('fa17','فِي','fī','sur',[L('ف','initial','kasra','fī'),L('ي','final','—','ī')],['mad']),
+      W('fa18','الْعُقَدِ',"al-'uqadi",'les nœuds',[L('ا','initial','—','al'),L('ل','medial','sukûn','l'),L('ع','medial','damma',"'u"),L('ق','medial','fatha','qa'),L('د','final','kasra','di')],['lam_qamar','qalqala']),
+    ]},
+    {v:5,label:'الآية ٥',tr:"et contre le mal de l'envieux quand il envie",words:[
+      W('fa19','وَمِن','wamin','et contre',[L('و','initial','fatha','wa'),L('م','medial','kasra','mi'),L('ن','final','sukûn','n')],['ikhfa']),
+      W('fa20','شَرِّ','sharri','le mal de',[L('ش','initial','fatha','sha'),L('ر','final','shaddah+kasra','rri')],[]),
+      W('fa21','حَاسِدٍ','ḥāsidin',"l'envieux",[L('ح','initial','fatha','ḥā'),L('ا','medial','—','ā'),L('س','medial','kasra','si'),L('د','final','tanwin kasra','din')],['mad','qalqala']),
+      W('fa22','إِذَا','idhā','quand',[L('ا','initial','kasra','i'),L('ذ','medial','fatha','dhā'),L('ا','final','—','ā')],['mad']),
+      W('fa23','حَسَدَ','ḥasada','il envie',[L('ح','initial','fatha','ḥa'),L('س','medial','fatha','sa'),L('د','final','fatha','da')],['qalqala']),
+    ]},
+  ]},
+  nas:{id:'nas',name:'An-Nâs',nameAr:'النَّاس',num:114,verses:[
+    {v:1,label:'الآية ١',tr:"Dis : Je cherche protection auprès du Seigneur des hommes",words:[
+      W('n01','قُلْ','qul','Dis',[L('ق','initial','damma','qu'),L('ل','final','sukûn','l')],[]),
+      W('n02','أَعُوذُ',"a'ūdhu",'je cherche protection',[L('ا','initial','fatha','a'),L('ع','medial','damma',"'ū"),L('و','medial','—','w'),L('ذ','final','damma','dhu')],['mad']),
+      W('n03','بِرَبِّ','bi-rabbi','auprès du Seigneur des',[L('ب','initial','kasra','bi'),L('ر','medial','fatha','ra'),L('ب','final','shaddah+kasra','bbi')],['qalqala']),
+      W('n04','النَّاسِ','an-nāsi','des hommes',[L('ا','initial','—','an'),L('ل','medial','—','n'),L('ن','medial','shaddah+fatha','nnā'),L('ا','medial','—','ā'),L('س','final','kasra','si')],['lam_shams','mad']),
+    ]},
+    {v:2,label:'الآية ٢',tr:'Maître des hommes',words:[
+      W('n05','مَلِكِ','maliki','Maître des',[L('م','initial','fatha','ma'),L('ل','medial','kasra','li'),L('ك','final','kasra','ki')],[]),
+      W('n06','النَّاسِ','an-nāsi','des hommes',[L('ا','initial','—','an'),L('ل','medial','—','n'),L('ن','medial','shaddah+fatha','nnā'),L('ا','medial','—','ā'),L('س','final','kasra','si')],['lam_shams','mad']),
+    ]},
+    {v:3,label:'الآية ٣',tr:'Dieu des hommes',words:[
+      W('n07','إِلَٰهِ','ilāhi','Dieu des',[L('ا','initial','kasra','i'),L('ل','medial','fatha','lā'),L('ه','final','kasra','hi')],['mad']),
+      W('n08','النَّاسِ','an-nāsi','des hommes',[L('ا','initial','—','an'),L('ل','medial','—','n'),L('ن','medial','shaddah+fatha','nnā'),L('ا','medial','—','ā'),L('س','final','kasra','si')],['lam_shams','mad']),
+    ]},
+    {v:4,label:'الآية ٤',tr:'contre le mal du tentateur invisible',words:[
+      W('n09','مِن','min','contre',[L('م','initial','kasra','mi'),L('ن','final','sukûn','n')],['ikhfa']),
+      W('n10','شَرِّ','sharri','le mal du',[L('ش','initial','fatha','sha'),L('ر','final','shaddah+kasra','rri')],[]),
+      W('n11','الْوَسْوَاسِ','al-waswāsi','le tentateur',[L('ا','initial','—','al'),L('ل','medial','sukûn','l'),L('و','medial','fatha','wa'),L('س','medial','sukûn','s'),L('و','medial','fatha','wa'),L('ا','medial','—','ā'),L('س','final','kasra','si')],['lam_qamar','mad']),
+      W('n12','الْخَنَّاسِ','al-khannāsi',"l'invisible",[L('ا','initial','—','al'),L('ل','medial','sukûn','l'),L('خ','medial','fatha','kha'),L('ن','medial','shaddah+fatha','nnā'),L('ا','medial','—','ā'),L('س','final','kasra','si')],['lam_qamar','mad']),
+    ]},
+    {v:5,label:'الآية ٥',tr:'qui souffle le mal dans les poitrines des hommes',words:[
+      W('n13','الَّذِي','alladhī','qui',[L('ا','initial','—','al'),L('ل','medial','shaddah','ll'),L('ذ','medial','kasra','dhi'),L('ي','final','—','ī')],['lam_shams','mad']),
+      W('n14','يُوَسْوِسُ','yuwaswisu','souffle le mal',[L('ي','initial','damma','yu'),L('و','medial','fatha','wa'),L('س','medial','sukûn','s'),L('و','medial','kasra','wi'),L('س','final','damma','su')],[]),
+      W('n15','فِي','fī','dans',[L('ف','initial','kasra','fī'),L('ي','final','—','ī')],['mad']),
+      W('n16','صُدُورِ','sudūri','les poitrines de',[L('ص','initial','damma','su'),L('د','medial','damma','du'),L('و','medial','—','ū'),L('ر','final','kasra','ri')],['mad']),
+      W('n17','النَّاسِ','an-nāsi','des hommes',[L('ا','initial','—','an'),L('ل','medial','—','n'),L('ن','medial','shaddah+fatha','nnā'),L('ا','medial','—','ā'),L('س','final','kasra','si')],['lam_shams','mad']),
+    ]},
+    {v:6,label:'الآية ٦',tr:"qu'il vienne des djinns ou des hommes",words:[
+      W('n18','مِنَ','mina','venant des',[L('م','initial','kasra','mi'),L('ن','final','fatha','na')],[]),
+      W('n19','الْجِنَّةِ','al-jinnati','djinns',[L('ا','initial','—','al'),L('ل','medial','sukûn','l'),L('ج','medial','kasra','ji'),L('ن','medial','shaddah+fatha','nna'),L('ة','final','kasra','ti')],['lam_qamar']),
+      W('n20','وَالنَّاسِ','wan-nāsi','et des hommes',[L('و','initial','fatha','wa'),L('ا','medial','—','al'),L('ل','medial','—','n'),L('ن','medial','shaddah+fatha','nnā'),L('ا','medial','—','ā'),L('س','final','kasra','si')],['lam_shams','mad']),
+    ]},
+  ]},
+  // ── EXTRAITS ──
+  tariq:{id:'tariq',name:'At-Târiq',nameAr:'الطَّارِق',num:86,extract:true,extractNote:'Extrait v.1 · lettre ط · sourate complète (17 versets) à mémoriser en classe',
+    verses:[{v:1,label:'الآية ١',tr:"Par le ciel et l'astre nocturne",words:[
+      W('ta01','وَالسَّمَاءِ','wa-s-samā\'i','et le ciel',[L('و','initial','fatha','wa'),L('ا','initial','—','al'),L('ل','medial','—','s'),L('س','medial','shaddah+fatha','ssā'),L('م','medial','fatha','mā'),L('ا','medial','—','ā'),L('ء','final','kasra','i')],['lam_shams','mad']),
+      W('ta02','وَالطَّارِقِ','wa-ṭ-ṭāriqi',"et l'astre nocturne",[L('و','initial','fatha','wa'),L('ا','initial','—','al'),L('ل','medial','—','ṭ'),L('ط','initial','shaddah+fatha','ṭṭā'),L('ا','medial','—','ā'),L('ر','medial','kasra','ri'),L('ق','final','kasra','qi')],['lam_shams','mad','qalqala']),
+    ]}]},
+  ghashiyah:{id:'ghashiyah',name:'Al-Ghâshiyah',nameAr:'الغَاشِيَة',num:88,extract:true,extractNote:'Extrait v.1 · lettre غ · sourate complète (26 versets) à mémoriser en classe',
+    verses:[{v:1,label:'الآية ١',tr:"T'est-il parvenu le récit de l'Événement accablant ?",words:[
+      W('gh01','هَلْ','hal','Est-ce que',[L('ه','initial','fatha','ha'),L('ل','final','sukûn','l')],[]),
+      W('gh02','أَتَاكَ','atāka',"t'est-il parvenu",[L('ا','initial','fatha','a'),L('ت','medial','fatha','tā'),L('ا','medial','—','ā'),L('ك','final','fatha','ka')],['mad']),
+      W('gh03','حَدِيثُ','ḥadīthu','le récit de',[L('ح','initial','fatha','ḥa'),L('د','final','kasra','di'),L('ي','initial','—','y'),L('ث','final','damma','thu')],['mad']),
+      W('gh04','الْغَاشِيَةِ','al-ghāshiyati',"l'Événement accablant",[L('ا','initial','—','al'),L('ل','medial','sukûn','l'),L('غ','initial','fatha','ghā'),L('ا','medial','—','ā'),L('ش','initial','kasra','shi'),L('ي','medial','—','y'),L('ة','final','kasra','ti')],['lam_qamar','mad']),
+    ]}]},
+  fajr:{id:'fajr',name:'Al-Fajr',nameAr:'الفَجْر',num:89,extract:true,extractNote:'Extrait v.1 · lettre ج · sourate complète (30 versets) à mémoriser en classe',
+    verses:[{v:1,label:'الآية ١',tr:"Par l'aurore",words:[
+      W('fj01','وَالْفَجْرِ','wa-l-fajri',"Par l'aurore",[L('و','initial','fatha','wa'),L('ا','initial','—','al'),L('ل','medial','sukûn','l'),L('ف','medial','fatha','fa'),L('ج','final','sukûn','j'),L('ر','final','kasra','ri')],['lam_qamar','qalqala']),
+    ]}]},
+  // ── TEXTES COMPLETS ──
+  duha:{id:'duha',name:'Ad-Duhâ',nameAr:'الضُّحَى',num:93,verses:[
+    {v:1,label:'الآية ١',tr:"Par l'aurore",words:[
+      W('dh01','وَالضُّحَىٰ','wa-ḍ-ḍuḥā',"Par l'aurore",[L('و','initial','fatha','wa'),L('ا','initial','—','al'),L('ل','medial','—','ḍ'),L('ض','medial','shaddah+damma','ḍḍu'),L('ح','medial','fatha','ḥā'),L('ى','final','—','ā')],['lam_shams','mad']),
+    ]},{v:2,label:'الآية ٢',tr:"et la nuit quand elle s'obscurcit",words:[
+      W('dh02','وَاللَّيْلِ','wa-l-layli','et la nuit',[L('و','initial','fatha','wa'),L('ا','initial','—','al'),L('ل','medial','—','l'),L('ل','medial','shaddah+fatha','llā'),L('ي','medial','sukûn','y'),L('ل','final','kasra','li')],['lam_shams','mad']),
+      W('dh03','إِذَا','idhā','quand',[L('ا','initial','kasra','i'),L('ذ','initial','fatha','dhā'),L('ا','final','—','ā')],['mad']),
+      W('dh04','سَجَىٰ','sajā',"elle s'obscurcit",[L('س','initial','fatha','sa'),L('ج','medial','fatha','ja'),L('ى','final','—','ā')],[]),
+    ]},{v:3,label:'الآية ٣',tr:"Ton Seigneur ne t'a pas abandonné",words:[
+      W('dh05','مَا','mā','ne … pas',[L('م','initial','fatha','mā'),L('ا','final','—','ā')],['mad']),
+      W('dh06','وَدَّعَكَ','waddaʿaka',"t'a abandonné",[L('و','initial','fatha','wa'),L('د','initial','shaddah+fatha','dda'),L('ع','initial','fatha',"'a"),L('ك','final','fatha','ka')],[]),
+      W('dh07','رَبُّكَ','rabbuka','ton Seigneur',[L('ر','initial','fatha','ra'),L('ب','initial','shaddah+damma','bbu'),L('ك','final','fatha','ka')],[]),
+      W('dh08','وَمَا','wamā','et ne … pas',[L('و','initial','fatha','wa'),L('م','initial','fatha','mā'),L('ا','final','—','ā')],['mad']),
+      W('dh09','قَلَىٰ','qalā',"t'a pris en aversion",[L('ق','initial','fatha','qa'),L('ل','medial','fatha','la'),L('ى','final','—','ā')],[]),
+    ]},{v:4,label:'الآية ٤',tr:"L'au-delà sera meilleur pour toi",words:[
+      W('dh10','وَلَلْآخِرَةُ','wa-lal-ākhiratu',"et l'au-delà",[L('و','initial','fatha','wa'),L('ل','initial','fatha','la'),L('ل','medial','sukûn','l'),L('ا','initial','—','ā'),L('خ','initial','kasra','khi'),L('ر','initial','fatha','ra'),L('ة','final','damma','tu')],['mad']),
+      W('dh11','خَيْرٌ','khayrun','meilleur',[L('خ','initial','fatha','kha'),L('ي','medial','sukûn','y'),L('ر','final','tanwin damma','run')],[]),
+      W('dh12','لَّكَ','laka','pour toi',[L('ل','initial','shaddah+fatha','lla'),L('ك','final','fatha','ka')],[]),
+      W('dh13','مِنَ','mina','que',[L('م','initial','kasra','mi'),L('ن','final','fatha','na')],[]),
+      W('dh14','الْأُولَىٰ','al-ūlā','la vie présente',[L('ا','initial','—','al'),L('ل','medial','sukûn','l'),L('ا','initial','damma','ū'),L('و','medial','fatha','la'),L('ل','medial','fatha','lā'),L('ى','final','—','ā')],['lam_qamar','mad']),
+    ]},{v:5,label:'الآية ٥',tr:"Ton Seigneur te donnera et tu seras satisfait",words:[
+      W('dh15','وَلَسَوْفَ','wa-la-sawfa','et bientôt',[L('و','initial','fatha','wa'),L('ل','initial','fatha','la'),L('س','initial','fatha','sa'),L('و','medial','sukûn','w'),L('ف','final','fatha','fa')],[]),
+      W('dh16','يُعْطِيكَ','yuʿṭīka','il te donnera',[L('ي','initial','damma','yu'),L('ع','medial','sukûn',"'"),L('ط','medial','kasra','ṭī'),L('ي','medial','—','y'),L('ك','final','fatha','ka')],['mad']),
+      W('dh17','رَبُّكَ','rabbuka','ton Seigneur',[L('ر','initial','fatha','ra'),L('ب','initial','shaddah+damma','bbu'),L('ك','final','fatha','ka')],[]),
+      W('dh18','فَتَرْضَىٰ','fa-tarḍā','et tu seras satisfait',[L('ف','initial','fatha','fa'),L('ت','medial','fatha','ta'),L('ر','medial','sukûn','r'),L('ض','medial','fatha','ḍā'),L('ى','final','—','ā')],[]),
+    ]},{v:6,label:'الآية ٦',tr:"Ne t'a-t-Il pas trouvé orphelin et Il t'a recueilli ?",words:[
+      W('dh19','أَلَمْ','alam','ne … pas',[L('ا','initial','fatha','a'),L('ل','medial','fatha','la'),L('م','final','sukûn','m')],[]),
+      W('dh20','يَجِدْكَ','yajidka',"Il t'a trouvé",[L('ي','initial','fatha','ya'),L('ج','medial','kasra','ji'),L('د','final','sukûn','d'),L('ك','initial','fatha','ka')],['qalqala']),
+      W('dh21','يَتِيمًا','yatīman','orphelin',[L('ي','initial','fatha','ya'),L('ت','medial','kasra','ti'),L('ي','medial','—','y'),L('م','final','tanwin fatha','man')],['mad']),
+      W('dh22','فَآوَىٰ','fa-āwā',"et Il t'a recueilli",[L('ف','initial','fatha','fa'),L('ا','initial','—','ā'),L('و','medial','fatha','wa'),L('ى','final','—','ā')],['mad']),
+    ]},{v:7,label:'الآية ٧',tr:"Il t'a trouvé égaré et Il t'a guidé",words:[
+      W('dh23','وَوَجَدَكَ','wa-wajadaka',"et Il t'a trouvé",[L('و','initial','fatha','wa'),L('و','initial','fatha','wa'),L('ج','medial','fatha','ja'),L('د','final','fatha','da'),L('ك','initial','fatha','ka')],[]),
+      W('dh24','ضَالًّا','ḍāllan','égaré',[L('ض','initial','fatha','ḍā'),L('ل','medial','shaddah+tanwin fatha','llan'),L('ا','final','—','ā')],['mad']),
+      W('dh25','فَهَدَىٰ','fa-hadā',"et Il t'a guidé",[L('ف','initial','fatha','fa'),L('ه','medial','fatha','ha'),L('د','final','fatha','dā'),L('ى','final','—','ā')],['mad']),
+    ]},{v:8,label:'الآية ٨',tr:"Il t'a trouvé pauvre et Il t'a enrichi",words:[
+      W('dh26','وَوَجَدَكَ','wa-wajadaka',"et Il t'a trouvé",[L('و','initial','fatha','wa'),L('و','initial','fatha','wa'),L('ج','medial','fatha','ja'),L('د','final','fatha','da'),L('ك','initial','fatha','ka')],[]),
+      W('dh27','عَائِلًا','ʿā\'ilan','pauvre',[L('ع','initial','fatha',"'ā"),L('ي','medial','—','y'),L('ل','medial','tanwin fatha','lan'),L('ا','final','—','ā')],['mad']),
+      W('dh28','فَأَغْنَىٰ','fa-aghnā',"et Il t'a enrichi",[L('ف','initial','fatha','fa'),L('ا','initial','fatha','a'),L('غ','medial','sukûn','gh'),L('ن','medial','fatha','nā'),L('ى','final','—','ā')],['mad']),
+    ]},{v:9,label:'الآية ٩',tr:"Quant à l'orphelin, ne l'opprime pas",words:[
+      W('dh29','فَأَمَّا','fa-ammā','quant à',[L('ف','initial','fatha','fa'),L('ا','initial','fatha','a'),L('م','medial','shaddah+fatha','mmā'),L('ا','final','—','ā')],['mad']),
+      W('dh30','الْيَتِيمَ','al-yatīma',"l'orphelin",[L('ا','initial','—','al'),L('ل','medial','sukûn','l'),L('ي','initial','fatha','ya'),L('ت','medial','kasra','ti'),L('ي','medial','—','y'),L('م','final','fatha','ma')],['lam_qamar','mad']),
+      W('dh31','فَلَا','falā','ne … pas',[L('ف','initial','fatha','fa'),L('ل','medial','fatha','lā'),L('ا','final','—','ā')],['mad']),
+      W('dh32','تَقْهَرْ','taqhar','opprime',[L('ت','initial','fatha','ta'),L('ق','medial','sukûn','q'),L('ه','medial','fatha','ha'),L('ر','final','sukûn','r')],['qalqala']),
+    ]},{v:10,label:'الآية ١٠',tr:'Et quant au mendiant, ne le repousse pas',words:[
+      W('dh33','وَأَمَّا','wa-ammā','et quant à',[L('و','initial','fatha','wa'),L('ا','initial','fatha','a'),L('م','medial','shaddah+fatha','mmā'),L('ا','final','—','ā')],['mad']),
+      W('dh34','السَّائِلَ','as-sā\'ila','le mendiant',[L('ا','initial','—','as'),L('ل','medial','—','s'),L('س','medial','shaddah+fatha','ssā'),L('ي','medial','—','y'),L('ل','medial','fatha','la'),L('ا','final','—','ā')],['lam_shams','mad']),
+      W('dh35','فَلَا','falā','ne … pas',[L('ف','initial','fatha','fa'),L('ل','medial','fatha','lā'),L('ا','final','—','ā')],['mad']),
+      W('dh36','تَنْهَرْ','tanhar','repousse',[L('ت','initial','fatha','ta'),L('ن','medial','sukûn','n'),L('ه','medial','fatha','ha'),L('ر','final','sukûn','r')],['ikhfa']),
+    ]},{v:11,label:'الآية ١١',tr:'Et quant au bienfait de ton Seigneur, proclame-le',words:[
+      W('dh37','وَأَمَّا','wa-ammā','et quant à',[L('و','initial','fatha','wa'),L('ا','initial','fatha','a'),L('م','medial','shaddah+fatha','mmā'),L('ا','final','—','ā')],['mad']),
+      W('dh38','بِنِعْمَةِ','bi-niʿmati','au bienfait de',[L('ب','initial','kasra','bi'),L('ن','medial','kasra','ni'),L('ع','medial','sukûn',"'"),L('م','medial','fatha','ma'),L('ة','final','kasra','ti')],[]),
+      W('dh39','رَبِّكَ','rabbika','ton Seigneur',[L('ر','initial','fatha','ra'),L('ب','initial','shaddah+kasra','bbi'),L('ك','final','fatha','ka')],[]),
+      W('dh40','فَحَدِّثْ','fa-ḥaddith','proclame-le',[L('ف','initial','fatha','fa'),L('ح','medial','fatha','ḥa'),L('د','medial','shaddah+kasra','ddi'),L('ث','final','sukûn','th')],['qalqala']),
+    ]},
+  ]},
+  sharh:{id:'sharh',name:'Ash-Sharh',nameAr:'الشَّرح',num:94,verses:[
+    {v:1,label:'الآية ١',tr:"N'avons-Nous pas dilaté ta poitrine ?",words:[
+      W('sh01','أَلَمْ','alam',"n'avons-Nous pas",[L('ا','initial','fatha','a'),L('ل','medial','fatha','la'),L('م','final','sukûn','m')],[]),
+      W('sh02','نَشْرَحْ','nashraḥ','dilaté',[L('ن','initial','fatha','na'),L('ش','medial','sukûn','sh'),L('ر','medial','fatha','ra'),L('ح','final','sukûn','ḥ')],[]),
+      W('sh03','لَكَ','laka','pour toi',[L('ل','initial','fatha','la'),L('ك','final','fatha','ka')],[]),
+      W('sh04','صَدْرَكَ','ṣadraka','ta poitrine',[L('ص','initial','fatha','ṣa'),L('د','final','sukûn','d'),L('ر','initial','fatha','ra'),L('ك','final','fatha','ka')],[]),
+    ]},{v:2,label:'الآية ٢',tr:'Et allégé de toi ton fardeau',words:[
+      W('sh05','وَوَضَعْنَا','wa-waḍaʿnā','et allégé',[L('و','initial','fatha','wa'),L('و','initial','fatha','wa'),L('ض','medial','fatha','ḍa'),L('ع','medial','sukûn',"'"),L('ن','medial','fatha','nā'),L('ا','final','—','ā')],['mad']),
+      W('sh06','عَنكَ','ʿanka','de toi',[L('ع','initial','fatha',"'a"),L('ن','medial','sukûn','n'),L('ك','final','fatha','ka')],[]),
+      W('sh07','وِزْرَكَ','wizraka','ton fardeau',[L('و','initial','kasra','wi'),L('ز','initial','sukûn','z'),L('ر','initial','fatha','ra'),L('ك','final','fatha','ka')],[]),
+    ]},{v:3,label:'الآية ٣',tr:'qui pesait lourd sur ton dos',words:[
+      W('sh08','الَّذِي','alladhī','qui',[L('ا','initial','—','al'),L('ل','medial','shaddah','ll'),L('ذ','medial','kasra','dhi'),L('ي','final','—','ī')],['lam_shams','mad']),
+      W('sh09','أَنقَضَ','anqaḍa','pesait lourd',[L('ا','initial','fatha','a'),L('ن','medial','sukûn','n'),L('ق','medial','fatha','qa'),L('ض','final','fatha','ḍa')],[]),
+      W('sh10','ظَهْرَكَ','ẓahraka','ton dos',[L('ظ','initial','fatha','ẓa'),L('ه','medial','sukûn','h'),L('ر','initial','fatha','ra'),L('ك','final','fatha','ka')],[]),
+    ]},{v:4,label:'الآية ٤',tr:'Et élevé pour toi ta renommée',words:[
+      W('sh11','وَرَفَعْنَا','wa-rafaʿnā','et élevé',[L('و','initial','fatha','wa'),L('ر','initial','fatha','ra'),L('ف','medial','fatha','fa'),L('ع','medial','sukûn',"'"),L('ن','medial','fatha','nā'),L('ا','final','—','ā')],['mad']),
+      W('sh12','لَكَ','laka','pour toi',[L('ل','initial','fatha','la'),L('ك','final','fatha','ka')],[]),
+      W('sh13','ذِكْرَكَ','dhikraka','ta renommée',[L('ذ','initial','kasra','dhi'),L('ك','medial','sukûn','k'),L('ر','initial','fatha','ra'),L('ك','final','fatha','ka')],[]),
+    ]},{v:5,label:'الآية ٥',tr:"Car avec la gêne vient l'aisance",words:[
+      W('sh14','فَإِنَّ','fa-inna','car certes',[L('ف','initial','fatha','fa'),L('ا','initial','kasra','i'),L('ن','medial','shaddah+fatha','nna'),L('ن','final','—','—')],[]),
+      W('sh15','مَعَ','maʿa','avec',[L('م','initial','fatha','ma'),L('ع','final','fatha',"'a")],[]),
+      W('sh16','الْعُسْرِ','al-ʿusri','la gêne',[L('ا','initial','—','al'),L('ل','medial','sukûn','l'),L('ع','initial','damma',"'u"),L('س','medial','sukûn','s'),L('ر','final','kasra','ri')],['lam_qamar']),
+      W('sh17','يُسْرًا','yusran',"l'aisance",[L('ي','initial','damma','yu'),L('س','medial','sukûn','s'),L('ر','final','tanwin fatha','ran')],[]),
+    ]},{v:6,label:'الآية ٦',tr:"Oui avec la gêne vient l'aisance",words:[
+      W('sh18','إِنَّ','inna','certes',[L('ا','initial','kasra','i'),L('ن','medial','shaddah+fatha','nna'),L('ن','final','—','—')],[]),
+      W('sh19','مَعَ','maʿa','avec',[L('م','initial','fatha','ma'),L('ع','final','fatha',"'a")],[]),
+      W('sh20','الْعُسْرِ','al-ʿusri','la gêne',[L('ا','initial','—','al'),L('ل','medial','sukûn','l'),L('ع','initial','damma',"'u"),L('س','medial','sukûn','s'),L('ر','final','kasra','ri')],['lam_qamar']),
+      W('sh21','يُسْرًا','yusran',"l'aisance",[L('ي','initial','damma','yu'),L('س','medial','sukûn','s'),L('ر','final','tanwin fatha','ran')],[]),
+    ]},{v:7,label:'الآية ٧',tr:'Lorsque tu te libères, affaire-toi',words:[
+      W('sh22','فَإِذَا','fa-idhā','lorsque',[L('ف','initial','fatha','fa'),L('ا','initial','kasra','i'),L('ذ','initial','fatha','dhā'),L('ا','final','—','ā')],['mad']),
+      W('sh23','فَرَغْتَ','faraghta','tu te libères',[L('ف','initial','fatha','fa'),L('ر','initial','fatha','ra'),L('غ','medial','sukûn','gh'),L('ت','final','fatha','ta')],[]),
+      W('sh24','فَانصَبْ','fa-nṣab','affaire-toi',[L('ف','initial','fatha','fa'),L('ا','initial','—','an'),L('ن','medial','sukûn','n'),L('ص','medial','fatha','ṣa'),L('ب','final','sukûn','b')],['qalqala']),
+    ]},{v:8,label:'الآية ٨',tr:'Et vers ton Seigneur tourne-toi ardemment',words:[
+      W('sh25','وَإِلَىٰ','wa-ilā','et vers',[L('و','initial','fatha','wa'),L('ا','initial','kasra','i'),L('ل','medial','fatha','lā'),L('ى','final','—','ā')],['mad']),
+      W('sh26','رَبِّكَ','rabbika','ton Seigneur',[L('ر','initial','fatha','ra'),L('ب','initial','shaddah+kasra','bbi'),L('ك','final','fatha','ka')],[]),
+      W('sh27','فَارْغَب','fa-rghab','tourne-toi ardemment',[L('ف','initial','fatha','fa'),L('ا','initial','—','ā'),L('ر','initial','sukûn','r'),L('غ','medial','fatha','gha'),L('ب','final','sukûn','b')],['mad','qalqala']),
+    ]},
+  ]},
+  tin:{id:'tin',name:'At-Tîn',nameAr:'التِّين',num:95,verses:[
+    {v:1,label:'الآية ١',tr:"Par le figuier et l'olivier",words:[
+      W('ti01','وَالتِّينِ','wa-t-tīni','Par le figuier',[L('و','initial','fatha','wa'),L('ا','initial','—','at'),L('ل','medial','—','t'),L('ت','initial','shaddah+kasra','ttī'),L('ي','medial','—','y'),L('ن','final','kasra','ni')],['lam_shams','mad']),
+      W('ti02','وَالزَّيْتُونِ','wa-z-zaytūni',"et l'olivier",[L('و','initial','fatha','wa'),L('ا','initial','—','az'),L('ل','medial','—','z'),L('ز','initial','shaddah+fatha','zzay'),L('ي','medial','sukûn','y'),L('ت','medial','damma','tū'),L('و','medial','—','w'),L('ن','final','kasra','ni')],['lam_shams','mad']),
+    ]},{v:2,label:'الآية ٢',tr:'Et le Mont Sinaï',words:[
+      W('ti03','وَطُورِ','wa-ṭūri','et le Mont',[L('و','initial','fatha','wa'),L('ط','initial','damma','ṭū'),L('و','medial','—','w'),L('ر','final','kasra','ri')],['mad']),
+      W('ti04','سِينِينَ','sīnīna','Sinaï',[L('س','initial','kasra','sī'),L('ي','medial','—','y'),L('ن','medial','kasra','nī'),L('ي','medial','—','y'),L('ن','final','fatha','na')],['mad']),
+    ]},{v:3,label:'الآية ٣',tr:'Et cette cité sécurisée',words:[
+      W('ti05','وَهَٰذَا','wa-hādhā','et cette',[L('و','initial','fatha','wa'),L('ه','initial','fatha','hā'),L('ذ','initial','fatha','dhā'),L('ا','final','—','ā')],['mad']),
+      W('ti06','الْبَلَدِ','al-baladi','cité',[L('ا','initial','—','al'),L('ل','medial','sukûn','l'),L('ب','initial','fatha','ba'),L('ل','medial','fatha','la'),L('د','final','kasra','di')],['lam_qamar']),
+      W('ti07','الْأَمِينِ','al-amīni','sécurisée',[L('ا','initial','—','al'),L('ل','medial','sukûn','l'),L('ا','initial','fatha','a'),L('م','medial','kasra','mī'),L('ي','medial','—','y'),L('ن','final','kasra','ni')],['lam_qamar','mad']),
+    ]},{v:4,label:'الآية ٤',tr:"Nous avons créé l'homme dans la meilleure forme",words:[
+      W('ti08','لَقَدْ','laqad','certes',[L('ل','initial','fatha','la'),L('ق','medial','fatha','qa'),L('د','final','sukûn','d')],['qalqala']),
+      W('ti09','خَلَقْنَا','khalaqnā','Nous avons créé',[L('خ','initial','fatha','kha'),L('ل','medial','fatha','la'),L('ق','medial','sukûn','q'),L('ن','medial','fatha','nā'),L('ا','final','—','ā')],['mad','qalqala']),
+      W('ti10','الْإِنسَانَ','al-insāna',"l'homme",[L('ا','initial','—','al'),L('ل','medial','sukûn','l'),L('ا','initial','kasra','in'),L('ن','medial','sukûn','n'),L('س','medial','fatha','sā'),L('ا','medial','—','ā'),L('ن','final','fatha','na')],['lam_qamar','mad','ikhfa']),
+      W('ti11','فِي','fī','dans',[L('ف','initial','kasra','fī'),L('ي','final','—','ī')],['mad']),
+      W('ti12','أَحْسَنِ','aḥsani','la meilleure',[L('ا','initial','fatha','a'),L('ح','medial','sukûn','ḥ'),L('س','medial','fatha','sa'),L('ن','final','kasra','ni')],[]),
+      W('ti13','تَقْوِيمٍ','taqwīmin','forme',[L('ت','initial','fatha','ta'),L('ق','medial','sukûn','q'),L('و','medial','kasra','wī'),L('ي','medial','—','y'),L('م','final','tanwin kasra','min')],['mad','qalqala']),
+    ]},{v:5,label:'الآية ٥',tr:'Puis Nous lavons ramené au rang le plus bas',words:[
+      W('ti14','ثُمَّ','thumma','puis',[L('ث','initial','damma','thu'),L('م','medial','shaddah+fatha','mma'),L('م','final','—','—')],[]),
+      W('ti15','رَدَدْنَاهُ','radadnāhu',"Nous l'avons ramené",[L('ر','initial','fatha','ra'),L('د','final','fatha','da'),L('د','initial','sukûn','d'),L('ن','medial','fatha','nā'),L('ا','medial','—','ā'),L('ه','final','damma','hu')],['mad']),
+      W('ti16','أَسْفَلَ','asfala','au rang le plus bas',[L('ا','initial','fatha','a'),L('س','medial','sukûn','s'),L('ف','medial','fatha','fa'),L('ل','final','fatha','la')],[]),
+      W('ti17','سَافِلِينَ','sāfilīna','le plus bas',[L('س','initial','fatha','sā'),L('ا','medial','—','ā'),L('ف','medial','kasra','fi'),L('ل','medial','kasra','lī'),L('ي','medial','—','y'),L('ن','final','fatha','na')],['mad']),
+    ]},{v:6,label:'الآية ٦',tr:'Sauf ceux qui croient et font les bonnes œuvres',words:[
+      W('ti18','إِلَّا','illā','sauf',[L('ا','initial','kasra','i'),L('ل','medial','shaddah+fatha','llā'),L('ا','final','—','ā')],['mad']),
+      W('ti19','الَّذِينَ','alladhīna','ceux qui',[L('ا','initial','—','al'),L('ل','medial','shaddah','ll'),L('ذ','medial','kasra','dhi'),L('ي','medial','—','y'),L('ن','final','fatha','na')],['lam_shams','mad']),
+      W('ti20','آمَنُوا','āmanū','croient',[L('ا','initial','—','ā'),L('م','medial','fatha','ma'),L('ن','medial','damma','nū'),L('و','final','—','w')],['mad']),
+      W('ti21','وَعَمِلُوا','wa-ʿamilū','et font',[L('و','initial','fatha','wa'),L('ع','initial','fatha',"'a"),L('م','medial','kasra','mi'),L('ل','medial','damma','lū'),L('و','final','—','w')],['mad']),
+      W('ti22','الصَّالِحَاتِ','aṣ-ṣāliḥāti','les bonnes œuvres',[L('ا','initial','—','aṣ'),L('ل','medial','—','ṣ'),L('ص','medial','shaddah+fatha','ṣṣā'),L('ل','medial','kasra','li'),L('ح','medial','fatha','ḥā'),L('ا','medial','—','ā'),L('ت','final','kasra','ti')],['lam_shams','mad']),
+    ]},{v:7,label:'الآية ٧',tr:'Quelles raisons as-tu de nier le Jugement ?',words:[
+      W('ti23','فَمَا','famā','quelles raisons',[L('ف','initial','fatha','fa'),L('م','initial','fatha','mā'),L('ا','final','—','ā')],['mad']),
+      W('ti24','يُكَذِّبُكَ','yukadhdhbuka','de nier',[L('ي','initial','damma','yu'),L('ك','medial','fatha','ka'),L('ذ','medial','shaddah+kasra','ddhi'),L('ب','medial','damma','bu'),L('ك','final','fatha','ka')],[]),
+      W('ti25','بَعْدُ','baʿdu','après cela',[L('ب','initial','fatha','ba'),L('ع','medial','sukûn',"'"),L('د','final','damma','du')],[]),
+      W('ti26','بِالدِّينِ','bi-d-dīni','le Jugement',[L('ب','initial','kasra','bi'),L('ا','initial','—','ad'),L('ل','medial','—','d'),L('د','medial','shaddah+kasra','ddī'),L('ي','medial','—','y'),L('ن','final','kasra','ni')],['lam_shams','mad']),
+    ]},{v:8,label:'الآية ٨',tr:"Allah n'est-Il pas le plus juste des juges ?",words:[
+      W('ti27','أَلَيْسَ','alaysa',"n'est-Il pas",[L('ا','initial','fatha','a'),L('ل','medial','fatha','lay'),L('ي','medial','sukûn','y'),L('س','final','fatha','sa')],['mad']),
+      W('ti28','اللَّهُ','allāhu','Allah',[L('ا','initial','—','al'),L('ل','medial','shaddah','ll'),L('ل','medial','fatha','lā'),L('ه','final','damma','hu')],[]),
+      W('ti29','بِأَحْكَمِ','bi-aḥkami','le plus juste des',[L('ب','initial','kasra','bi'),L('ا','initial','fatha','a'),L('ح','medial','sukûn','ḥ'),L('ك','medial','fatha','ka'),L('م','final','kasra','mi')],[]),
+      W('ti30','الْحَاكِمِينَ','al-ḥākimīna','juges',[L('ا','initial','—','al'),L('ل','medial','sukûn','l'),L('ح','initial','fatha','ḥā'),L('ا','medial','—','ā'),L('ك','medial','kasra','ki'),L('م','medial','kasra','mī'),L('ي','medial','—','y'),L('ن','final','fatha','na')],['lam_qamar','mad']),
+    ]},
+  ]},
+  qadr:{id:'qadr',name:'Al-Qadr',nameAr:'القَدر',num:97,verses:[
+    {v:1,label:'الآية ١',tr:'Nous lavons révélé dans la Nuit du Destin',words:[
+      W('qd01','إِنَّا','innā','certes Nous',[L('ا','initial','kasra','i'),L('ن','medial','shaddah+fatha','nnā'),L('ا','final','—','ā')],['mad']),
+      W('qd02','أَنزَلْنَاهُ','anzalnāhu',"l'avons révélé",[L('ا','initial','fatha','an'),L('ن','medial','sukûn','n'),L('ز','initial','fatha','za'),L('ل','medial','sukûn','l'),L('ن','medial','fatha','nā'),L('ا','medial','—','ā'),L('ه','final','damma','hu')],['mad','ikhfa']),
+      W('qd03','فِي','fī','dans',[L('ف','initial','kasra','fī'),L('ي','final','—','ī')],['mad']),
+      W('qd04','لَيْلَةِ','laylati','la Nuit',[L('ل','initial','fatha','lay'),L('ي','medial','sukûn','y'),L('ل','medial','fatha','la'),L('ة','final','kasra','ti')],['mad']),
+      W('qd05','الْقَدْرِ','al-qadri','du Destin',[L('ا','initial','—','al'),L('ل','medial','sukûn','l'),L('ق','initial','fatha','qa'),L('د','final','sukûn','d'),L('ر','initial','kasra','ri')],['lam_qamar','qalqala']),
+    ]},{v:2,label:'الآية ٢',tr:'Qui te dira ce quest la Nuit du Destin ?',words:[
+      W('qd06','وَمَا','wamā','et quest-ce',[L('و','initial','fatha','wa'),L('م','initial','fatha','mā'),L('ا','final','—','ā')],['mad']),
+      W('qd07','أَدْرَاكَ','adrāka','qui te dira',[L('ا','initial','fatha','a'),L('د','final','sukûn','d'),L('ر','initial','fatha','rā'),L('ا','medial','—','ā'),L('ك','final','fatha','ka')],['mad']),
+      W('qd08','مَا','mā','ce que',[L('م','initial','fatha','mā'),L('ا','final','—','ā')],['mad']),
+      W('qd09','لَيْلَةُ','laylatu','la Nuit',[L('ل','initial','fatha','lay'),L('ي','medial','sukûn','y'),L('ل','medial','fatha','la'),L('ة','final','damma','tu')],['mad']),
+      W('qd10','الْقَدْرِ','al-qadri','du Destin',[L('ا','initial','—','al'),L('ل','medial','sukûn','l'),L('ق','initial','fatha','qa'),L('د','final','sukûn','d'),L('ر','initial','kasra','ri')],['lam_qamar','qalqala']),
+    ]},{v:3,label:'الآية ٣',tr:'La Nuit du Destin vaut mille mois',words:[
+      W('qd11','لَيْلَةُ','laylatu','la Nuit',[L('ل','initial','fatha','lay'),L('ي','medial','sukûn','y'),L('ل','medial','fatha','la'),L('ة','final','damma','tu')],['mad']),
+      W('qd12','الْقَدْرِ','al-qadri','du Destin',[L('ا','initial','—','al'),L('ل','medial','sukûn','l'),L('ق','initial','fatha','qa'),L('د','final','sukûn','d'),L('ر','initial','kasra','ri')],['lam_qamar','qalqala']),
+      W('qd13','خَيْرٌ','khayrun','vaut',[L('خ','initial','fatha','kha'),L('ي','medial','sukûn','y'),L('ر','final','tanwin damma','run')],[]),
+      W('qd14','مِّنْ','min','que',[L('م','initial','shaddah+kasra','mmi'),L('ن','final','sukûn','n')],[]),
+      W('qd15','أَلْفِ','alfi','mille',[L('ا','initial','fatha','al'),L('ل','medial','sukûn','l'),L('ف','final','kasra','fi')],[]),
+      W('qd16','شَهْرٍ','shahrin','mois',[L('ش','initial','fatha','sha'),L('ه','medial','sukûn','h'),L('ر','final','tanwin kasra','rin')],[]),
+    ]},{v:4,label:'الآية ٤',tr:'Les anges et lEsprit y descendent',words:[
+      W('qd17','تَنَزَّلُ','tanazzalu','y descendent',[L('ت','initial','fatha','ta'),L('ن','medial','fatha','na'),L('ز','medial','shaddah+fatha','zza'),L('ل','final','damma','lu')],[]),
+      W('qd18','الْمَلَائِكَةُ','al-malā\'ikatu','les anges',[L('ا','initial','—','al'),L('ل','medial','sukûn','l'),L('م','initial','fatha','ma'),L('ل','medial','fatha','lā'),L('ا','medial','—','ā'),L('ي','medial','—','y'),L('ك','medial','fatha','ka'),L('ة','final','damma','tu')],['lam_qamar','mad']),
+      W('qd19','وَالرُّوحُ','wa-r-rūḥu',"et l'Esprit",[L('و','initial','fatha','wa'),L('ا','initial','—','ar'),L('ل','medial','—','r'),L('ر','medial','shaddah+damma','rrū'),L('و','medial','—','w'),L('ح','final','damma','ḥu')],['lam_shams','mad']),
+      W('qd20','فِيهَا','fīhā','en elle',[L('ف','initial','kasra','fī'),L('ي','medial','—','y'),L('ه','medial','fatha','hā'),L('ا','final','—','ā')],['mad']),
+      W('qd21','بِإِذْنِ','bi-idhni','avec la permission de',[L('ب','initial','kasra','bi'),L('ا','initial','kasra','i'),L('ذ','final','sukûn','dh'),L('ن','final','kasra','ni')],[]),
+      W('qd22','رَبِّهِم','rabbihim','leur Seigneur',[L('ر','initial','fatha','ra'),L('ب','initial','shaddah+kasra','bbi'),L('ه','medial','kasra','hi'),L('م','final','sukûn','m')],[]),
+      W('qd23','مِّن','min','de',[L('م','initial','shaddah+kasra','mmi'),L('ن','final','sukûn','n')],[]),
+      W('qd24','كُلِّ','kulli','tout',[L('ك','initial','damma','ku'),L('ل','medial','shaddah+kasra','lli'),L('ل','final','—','—')],[]),
+      W('qd25','أَمْرٍ','amrin','ordre',[L('ا','initial','fatha','a'),L('م','medial','sukûn','m'),L('ر','final','tanwin kasra','rin')],[]),
+    ]},{v:5,label:'الآية ٥',tr:"Elle est paix jusqu'à l'aurore",words:[
+      W('qd26','سَلَامٌ','salāmun','elle est paix',[L('س','initial','fatha','sa'),L('ل','medial','fatha','lā'),L('ا','medial','—','ā'),L('م','final','tanwin damma','mun')],['mad']),
+      W('qd27','هِيَ','hiya','elle',[L('ه','initial','kasra','hi'),L('ي','final','fatha','ya')],[]),
+      W('qd28','حَتَّىٰ','ḥattā',"jusqu'à",[L('ح','initial','fatha','ḥa'),L('ت','medial','shaddah+fatha','ttā'),L('ى','final','—','ā')],['mad']),
+      W('qd29','مَطْلَعِ','maṭlaʿi',"l'apparition de",[L('م','initial','fatha','ma'),L('ط','medial','sukûn','ṭ'),L('ل','medial','fatha','la'),L('ع','final','kasra',"'i")],[]),
+      W('qd30','الْفَجْرِ','al-fajri',"l'aurore",[L('ا','initial','—','al'),L('ل','medial','sukûn','l'),L('ف','medial','fatha','fa'),L('ج','final','sukûn','j'),L('ر','final','kasra','ri')],['lam_qamar','qalqala']),
+    ]},
+  ]},
+  // Bayyinah: verses 1-4 common, verses 5-8 filière A only (handled in JS)
+  bayyinah:{id:'bayyinah',name:'Al-Bayyinah',nameAr:'البَيِّنَة',num:98,verses:[
+    {v:1,label:'الآية ١',tr:'Les infidèles parmi les gens du Livre et les polythéistes ne se sépareraient pas jusqu\'à ce que vienne la preuve',words:[
+      W('by01','لَمْ','lam','ne … pas',[L('ل','initial','fatha','la'),L('م','final','sukûn','m')],[]),
+      W('by02','يَكُنِ','yakuni','il était',[L('ي','initial','fatha','ya'),L('ك','medial','damma','ku'),L('ن','final','kasra','ni')],[]),
+      W('by03','الَّذِينَ','alladhīna','ceux qui',[L('ا','initial','—','al'),L('ل','medial','shaddah','ll'),L('ذ','medial','kasra','dhi'),L('ي','medial','—','y'),L('ن','final','fatha','na')],['lam_shams','mad']),
+      W('by04','كَفَرُوا','kafarū','ont mécru',[L('ك','initial','fatha','ka'),L('ف','medial','fatha','fa'),L('ر','final','damma','rū'),L('و','final','—','w')],['mad']),
+      W('by05','مِنْ','min','parmi',[L('م','initial','kasra','mi'),L('ن','final','sukûn','n')],['ikhfa']),
+      W('by06','أَهْلِ','ahli','les gens de',[L('ا','initial','fatha','a'),L('ه','medial','sukûn','h'),L('ل','final','kasra','li')],[]),
+      W('by07','الْكِتَابِ','al-kitābi','la révélation',[L('ا','initial','—','al'),L('ل','medial','sukûn','l'),L('ك','initial','kasra','ki'),L('ت','medial','fatha','tā'),L('ا','medial','—','ā'),L('ب','final','kasra','bi')],['lam_qamar','mad','qalqala']),
+      W('by08','حَتَّىٰ','ḥattā',"jusqu'à",[L('ح','initial','fatha','ḥa'),L('ت','medial','shaddah+fatha','ttā'),L('ى','final','—','ā')],['mad']),
+      W('by09','تَأْتِيَهُمُ','ta\'tiyahumu','vienne à eux',[L('ت','initial','fatha','ta'),L('ا','initial','—','ā'),L('ت','medial','kasra','ti'),L('ي','medial','fatha','ya'),L('ه','medial','damma','hu'),L('م','final','damma','mu')],['mad']),
+      W('by10','الْبَيِّنَةُ','al-bayyinatu','la preuve',[L('ا','initial','—','al'),L('ل','medial','sukûn','l'),L('ب','initial','fatha','bay'),L('ي','medial','shaddah+kasra','yyi'),L('ي','medial','—','y'),L('ن','medial','fatha','na'),L('ة','final','damma','tu')],['lam_qamar','mad']),
+    ]},{v:2,label:'الآية ٢',tr:'Un Messager venu de la part d\'Allah, récitant des pages purifiées',words:[
+      W('by11','رَسُولٌ','rasūlun','un Messager',[L('ر','initial','fatha','ra'),L('س','medial','damma','sū'),L('و','medial','—','w'),L('ل','final','tanwin damma','lun')],['mad']),
+      W('by12','مِّنَ','mina','venu de',[L('م','initial','shaddah+kasra','mmi'),L('ن','final','fatha','na')],[]),
+      W('by13','اللَّهِ','allāhi','Allah',[L('ا','initial','—','al'),L('ل','medial','shaddah','ll'),L('ل','medial','fatha','lā'),L('ه','final','kasra','hi')],[]),
+      W('by14','يَتْلُو','yatlū','récitant',[L('ي','initial','fatha','ya'),L('ت','medial','sukûn','t'),L('ل','medial','damma','lū'),L('و','final','—','w')],['mad']),
+      W('by15','صُحُفًا','ṣuḥufan','des pages',[L('ص','initial','damma','ṣu'),L('ح','medial','damma','ḥu'),L('ف','final','tanwin fatha','fan')],[]),
+      W('by16','مُّطَهَّرَةً','muṭahharatan','purifiées',[L('م','initial','shaddah+damma','mu'),L('ط','medial','fatha','ṭa'),L('ه','medial','shaddah+fatha','hha'),L('ر','medial','fatha','ra'),L('ة','final','tanwin fatha','tan')],[]),
+    ]},{v:3,label:'الآية ٣',tr:'Contenant des écrits de valeur',words:[
+      W('by17','فِيهَا','fīhā','contenant',[L('ف','initial','kasra','fī'),L('ي','medial','—','y'),L('ه','medial','fatha','hā'),L('ا','final','—','ā')],['mad']),
+      W('by18','كُتُبٌ','kutubun','des écrits',[L('ك','initial','damma','ku'),L('ت','medial','damma','tu'),L('ب','final','tanwin damma','bun')],['qalqala']),
+      W('by19','قَيِّمَةٌ','qayyimatun','de valeur',[L('ق','initial','fatha','qay'),L('ي','medial','shaddah+kasra','yyi'),L('م','medial','fatha','ma'),L('ة','final','tanwin damma','tun')],['qalqala']),
+    ]},{v:4,label:'الآية ٤',tr:'Ceux à qui la révélation a été donnée ne se sont divisés qu\'après la preuve',words:[
+      W('by20','وَمَا','wamā','et ils ne',[L('و','initial','fatha','wa'),L('م','initial','fatha','mā'),L('ا','final','—','ā')],['mad']),
+      W('by21','تَفَرَّقَ','tafarraqa','se sont divisés',[L('ت','initial','fatha','ta'),L('ف','medial','fatha','fa'),L('ر','medial','shaddah+fatha','rra'),L('ق','final','fatha','qa')],['qalqala']),
+      W('by22','الَّذِينَ','alladhīna','ceux à qui',[L('ا','initial','—','al'),L('ل','medial','shaddah','ll'),L('ذ','medial','kasra','dhi'),L('ي','medial','—','y'),L('ن','final','fatha','na')],['lam_shams','mad']),
+      W('by23','أُوتُوا','ūtū','ont été donnés',[L('ا','initial','damma','ū'),L('و','medial','damma','tū'),L('ت','medial','—','t'),L('و','final','—','w')],['mad']),
+      W('by24','الْكِتَابَ','al-kitāba','la révélation',[L('ا','initial','—','al'),L('ل','medial','sukûn','l'),L('ك','initial','kasra','ki'),L('ت','medial','fatha','tā'),L('ا','medial','—','ā'),L('ب','final','fatha','ba')],['lam_qamar','mad','qalqala']),
+      W('by25','إِلَّا','illā','que',[L('ا','initial','kasra','i'),L('ل','medial','shaddah+fatha','llā'),L('ا','final','—','ā')],['mad']),
+      W('by26','مِن','min','après',[L('م','initial','kasra','mi'),L('ن','final','sukûn','n')],[]),
+      W('by27','بَعْدِ','baʿdi','après',[L('ب','initial','fatha','ba'),L('ع','medial','sukûn',"'"),L('د','final','kasra','di')],[]),
+      W('by28','مَا','mā','que',[L('م','initial','fatha','mā'),L('ا','final','—','ā')],['mad']),
+      W('by29','جَاءَتْهُمُ','jā\'at-humu','leur est venue',[L('ج','initial','fatha','jā'),L('ا','medial','—','ā'),L('ء','medial','fatha','a'),L('ت','medial','sukûn','t'),L('ه','medial','damma','hu'),L('م','final','damma','mu')],['mad']),
+      W('by30','الْبَيِّنَةُ','al-bayyinatu','la preuve',[L('ا','initial','—','al'),L('ل','medial','sukûn','l'),L('ب','initial','fatha','bay'),L('ي','medial','shaddah+kasra','yyi'),L('ي','medial','—','y'),L('ن','medial','fatha','na'),L('ة','final','damma','tu')],['lam_qamar','mad']),
+    ]},{v:5,label:'الآية ٥',tr:"Ils n'ont été commandés que d'adorer Allah sincèrement — filière A",words:[
+      W('by31','وَمَا','wamā','et ils ne',[L('و','initial','fatha','wa'),L('م','initial','fatha','mā'),L('ا','final','—','ā')],['mad']),
+      W('by32','أُمِرُوا','umirū','ont été commandés',[L('ا','initial','damma','u'),L('م','medial','kasra','mi'),L('ر','final','damma','rū'),L('و','final','—','w')],['mad']),
+      W('by33','إِلَّا','illā','que',[L('ا','initial','kasra','i'),L('ل','medial','shaddah+fatha','llā'),L('ا','final','—','ā')],['mad']),
+      W('by34','لِيَعْبُدُوا','li-yaʿbudū','d\'adorer',[L('ل','initial','kasra','li'),L('ي','medial','fatha','ya'),L('ع','medial','sukûn',"'"),L('ب','medial','damma','bu'),L('د','final','damma','dū'),L('و','final','—','w')],['mad']),
+      W('by35','اللَّهَ','allāha','Allah',[L('ا','initial','—','al'),L('ل','medial','shaddah','ll'),L('ل','medial','fatha','lā'),L('ه','final','fatha','ha')],[]),
+      W('by36','مُخْلِصِينَ','mukhliṣīna','sincèrement',[L('م','initial','damma','mu'),L('خ','medial','sukûn','kh'),L('ل','medial','kasra','li'),L('ص','medial','kasra','ṣī'),L('ي','medial','—','y'),L('ن','final','fatha','na')],['mad']),
+    ]},{v:6,label:'الآية ٦',tr:'Les infidèles sont dans le feu de la géhenne — filière A',words:[
+      W('by37','إِنَّ','inna','certes',[L('ا','initial','kasra','i'),L('ن','medial','shaddah+fatha','nna'),L('ن','final','—','—')],[]),
+      W('by38','الَّذِينَ','alladhīna','ceux qui',[L('ا','initial','—','al'),L('ل','medial','shaddah','ll'),L('ذ','medial','kasra','dhi'),L('ي','medial','—','y'),L('ن','final','fatha','na')],['lam_shams','mad']),
+      W('by39','كَفَرُوا','kafarū','ont mécru',[L('ك','initial','fatha','ka'),L('ف','medial','fatha','fa'),L('ر','final','damma','rū'),L('و','final','—','w')],['mad']),
+      W('by40','فِي','fī','dans',[L('ف','initial','kasra','fī'),L('ي','final','—','ī')],['mad']),
+      W('by41','نَارِ','nāri','le feu de',[L('ن','initial','fatha','nā'),L('ا','medial','—','ā'),L('ر','final','kasra','ri')],['mad']),
+      W('by42','جَهَنَّمَ','jahannama','la géhenne',[L('ج','initial','fatha','ja'),L('ه','medial','fatha','ha'),L('ن','medial','shaddah+fatha','nna'),L('م','final','fatha','ma')],[]),
+    ]},{v:7,label:'الآية ٧',tr:'Les croyants et vertueux sont les meilleures créatures — filière A',words:[
+      W('by43','إِنَّ','inna','certes',[L('ا','initial','kasra','i'),L('ن','medial','shaddah+fatha','nna'),L('ن','final','—','—')],[]),
+      W('by44','الَّذِينَ','alladhīna','ceux qui',[L('ا','initial','—','al'),L('ل','medial','shaddah','ll'),L('ذ','medial','kasra','dhi'),L('ي','medial','—','y'),L('ن','final','fatha','na')],['lam_shams','mad']),
+      W('by45','آمَنُوا','āmanū','ont cru',[L('ا','initial','—','ā'),L('م','medial','fatha','ma'),L('ن','medial','damma','nū'),L('و','final','—','w')],['mad']),
+      W('by46','وَعَمِلُوا','wa-ʿamilū','et ont fait',[L('و','initial','fatha','wa'),L('ع','initial','fatha',"'a"),L('م','medial','kasra','mi'),L('ل','medial','damma','lū'),L('و','final','—','w')],['mad']),
+      W('by47','الصَّالِحَاتِ','aṣ-ṣāliḥāti','les bonnes œuvres',[L('ا','initial','—','aṣ'),L('ل','medial','—','ṣ'),L('ص','medial','shaddah+fatha','ṣṣā'),L('ل','medial','kasra','li'),L('ح','medial','fatha','ḥā'),L('ا','medial','—','ā'),L('ت','final','kasra','ti')],['lam_shams','mad']),
+    ]},{v:8,label:'الآية ٨',tr:'Leur récompense est les jardins du paradis — filière A',words:[
+      W('by48','جَزَاؤُهُمْ','jazā\'uhum','leur récompense',[L('ج','initial','fatha','ja'),L('ز','medial','fatha','zā'),L('ا','medial','—','ā'),L('ء','medial','damma','u'),L('ه','medial','damma','hu'),L('م','final','sukûn','m')],['mad']),
+      W('by49','عِندَ','ʿinda','auprès de',[L('ع','initial','kasra',"'i"),L('ن','medial','sukûn','n'),L('د','final','fatha','da')],[]),
+      W('by50','رَبِّهِمْ','rabbihim','leur Seigneur',[L('ر','initial','fatha','ra'),L('ب','initial','shaddah+kasra','bbi'),L('ه','medial','kasra','hi'),L('م','final','sukûn','m')],[]),
+      W('by51','جَنَّاتُ','jannātu','les jardins de',[L('ج','initial','fatha','ja'),L('ن','medial','shaddah+fatha','nnā'),L('ا','medial','—','ā'),L('ت','final','damma','tu')],['mad']),
+      W('by52','عَدْنٍ','ʿadnin','Eden',[L('ع','initial','fatha',"'a"),L('د','final','sukûn','d'),L('ن','final','tanwin kasra','nin')],[]),
+    ]},
+  ]},
+  zalzalah:{id:'zalzalah',name:'Az-Zalzalah',nameAr:'الزَّلزَلَة',num:99,verses:[
+    {v:1,label:'الآية ١',tr:'Quand la terre tremblera de son violent tremblement',words:[
+      W('zl01','إِذَا','idhā','quand',[L('ا','initial','kasra','i'),L('ذ','initial','fatha','dhā'),L('ا','final','—','ā')],['mad']),
+      W('zl02','زُلْزِلَتِ','zulzilati','elle tremblera',[L('ز','initial','damma','zu'),L('ل','medial','sukûn','l'),L('ز','initial','kasra','zi'),L('ل','medial','fatha','la'),L('ت','final','kasra','ti')],[]),
+      W('zl03','الْأَرْضُ','al-arḍu','la terre',[L('ا','initial','—','al'),L('ل','medial','sukûn','l'),L('ا','initial','fatha','a'),L('ر','medial','sukûn','r'),L('ض','final','damma','ḍu')],['lam_qamar']),
+      W('zl04','زِلْزَالَهَا','zilzālahā','de son tremblement',[L('ز','initial','kasra','zi'),L('ل','medial','sukûn','l'),L('ز','initial','fatha','zā'),L('ا','medial','—','ā'),L('ل','medial','fatha','la'),L('ه','medial','fatha','hā'),L('ا','final','—','ā')],['mad']),
+    ]},{v:2,label:'الآية ٢',tr:'Et que la terre rejettera ses fardeaux',words:[
+      W('zl05','وَأَخْرَجَتِ','wa-akhrajati','et rejettera',[L('و','initial','fatha','wa'),L('ا','initial','fatha','a'),L('خ','medial','sukûn','kh'),L('ر','initial','fatha','ra'),L('ج','medial','fatha','ja'),L('ت','final','kasra','ti')],[]),
+      W('zl06','الْأَرْضُ','al-arḍu','la terre',[L('ا','initial','—','al'),L('ل','medial','sukûn','l'),L('ا','initial','fatha','a'),L('ر','medial','sukûn','r'),L('ض','final','damma','ḍu')],['lam_qamar']),
+      W('zl07','أَثْقَالَهَا','athqālahā','ses fardeaux',[L('ا','initial','fatha','a'),L('ث','medial','sukûn','th'),L('ق','medial','fatha','qā'),L('ا','medial','—','ā'),L('ل','medial','fatha','la'),L('ه','medial','fatha','hā'),L('ا','final','—','ā')],['mad','qalqala']),
+    ]},{v:3,label:'الآية ٣',tr:"L'homme dira : Qu'a-t-elle donc ?",words:[
+      W('zl08','وَقَالَ','wa-qāla','et dira',[L('و','initial','fatha','wa'),L('ق','initial','fatha','qā'),L('ا','medial','—','ā'),L('ل','final','fatha','la')],['mad','qalqala']),
+      W('zl09','الْإِنسَانُ','al-insānu',"l'homme",[L('ا','initial','—','al'),L('ل','medial','sukûn','l'),L('ا','initial','kasra','in'),L('ن','medial','sukûn','n'),L('س','medial','fatha','sā'),L('ا','medial','—','ā'),L('ن','final','damma','nu')],['lam_qamar','mad','ikhfa']),
+      W('zl10','مَا','mā','quoi',[L('م','initial','fatha','mā'),L('ا','final','—','ā')],['mad']),
+      W('zl11','لَهَا','lahā','lui',[L('ل','initial','fatha','la'),L('ه','medial','fatha','hā'),L('ا','final','—','ā')],['mad']),
+    ]},{v:4,label:'الآية ٤',tr:'Ce jour-là elle racontera ses nouvelles',words:[
+      W('zl12','يَوْمَئِذٍ','yawma\'idhin','ce jour-là',[L('ي','initial','fatha','yaw'),L('و','medial','sukûn','w'),L('م','medial','fatha','ma'),L('ا','initial','—',''),L('ذ','final','tanwin kasra','dhin')],['mad']),
+      W('zl13','تُحَدِّثُ','tuḥaddithu','elle racontera',[L('ت','initial','damma','tu'),L('ح','medial','fatha','ḥa'),L('د','medial','shaddah+kasra','ddi'),L('ث','final','damma','thu')],[]),
+      W('zl14','أَخْبَارَهَا','akhbārahā','ses nouvelles',[L('ا','initial','fatha','a'),L('خ','medial','sukûn','kh'),L('ب','medial','fatha','bā'),L('ا','medial','—','ā'),L('ر','medial','fatha','ra'),L('ه','medial','fatha','hā'),L('ا','final','—','ā')],['mad','qalqala']),
+    ]},{v:5,label:'الآية ٥',tr:'Parce que ton Seigneur le lui aura révélé',words:[
+      W('zl15','بِأَنَّ','bi-anna','parce que',[L('ب','initial','kasra','bi'),L('ا','initial','fatha','a'),L('ن','medial','shaddah+fatha','nna'),L('ن','final','—','—')],[]),
+      W('zl16','رَبَّكَ','rabbaka','ton Seigneur',[L('ر','initial','fatha','ra'),L('ب','initial','shaddah+fatha','bba'),L('ك','final','fatha','ka')],[]),
+      W('zl17','أَوْحَىٰ','awḥā','le lui aura révélé',[L('ا','initial','fatha','aw'),L('و','medial','sukûn','w'),L('ح','medial','fatha','ḥā'),L('ى','final','—','ā')],['mad']),
+      W('zl18','لَهَا','lahā','à elle',[L('ل','initial','fatha','la'),L('ه','medial','fatha','hā'),L('ا','final','—','ā')],['mad']),
+    ]},{v:6,label:'الآية ٦',tr:'Ce jour-là les gens sortiront par groupes',words:[
+      W('zl19','يَوْمَئِذٍ','yawma\'idhin','ce jour-là',[L('ي','initial','fatha','yaw'),L('و','medial','sukûn','w'),L('م','medial','fatha','ma'),L('ا','initial','—',''),L('ذ','final','tanwin kasra','dhin')],['mad']),
+      W('zl20','يَصْدُرُ','yaṣduru','sortiront',[L('ي','initial','fatha','ya'),L('ص','medial','damma','ṣdu'),L('د','final','damma','du'),L('ر','initial','damma','ru')],[]),
+      W('zl21','النَّاسُ','an-nāsu','les gens',[L('ا','initial','—','an'),L('ل','medial','—','n'),L('ن','medial','shaddah+fatha','nnā'),L('ا','medial','—','ā'),L('س','final','damma','su')],['lam_shams','mad']),
+      W('zl22','أَشْتَاتًا','ashtātan','par groupes',[L('ا','initial','fatha','ash'),L('ش','medial','sukûn','sh'),L('ت','medial','fatha','tā'),L('ا','medial','—','ā'),L('ت','final','tanwin fatha','tan')],['mad']),
+    ]},{v:7,label:'الآية ٧',tr:'Quiconque aura fait un atome de bien le verra',words:[
+      W('zl23','فَمَن','fa-man','quiconque',[L('ف','initial','fatha','fa'),L('م','initial','fatha','ma'),L('ن','final','sukûn','n')],[]),
+      W('zl24','يَعْمَلْ','yaʿmal','aura fait',[L('ي','initial','fatha','ya'),L('ع','medial','sukûn',"'"),L('م','medial','fatha','ma'),L('ل','final','sukûn','l')],[]),
+      W('zl25','مِثْقَالَ','mithqāla','un atome de',[L('م','initial','kasra','mi'),L('ث','medial','sukûn','th'),L('ق','medial','fatha','qā'),L('ا','medial','—','ā'),L('ل','final','fatha','la')],['mad','qalqala']),
+      W('zl26','ذَرَّةٍ','dharratin','atome',[L('ذ','initial','fatha','dhar'),L('ر','medial','shaddah+kasra','ra'),L('ة','final','tanwin kasra','tin')],[]),
+      W('zl27','خَيْرًا','khayran','de bien',[L('خ','initial','fatha','kha'),L('ي','medial','sukûn','y'),L('ر','final','tanwin fatha','ran')],[]),
+      W('zl28','يَرَهُ','yarahu','le verra',[L('ي','initial','fatha','ya'),L('ر','initial','fatha','ra'),L('ه','final','damma','hu')],[]),
+    ]},{v:8,label:'الآية ٨',tr:'Et quiconque aura fait un atome de mal le verra',words:[
+      W('zl29','وَمَن','wa-man','et quiconque',[L('و','initial','fatha','wa'),L('م','initial','fatha','ma'),L('ن','final','sukûn','n')],[]),
+      W('zl30','يَعْمَلْ','yaʿmal','aura fait',[L('ي','initial','fatha','ya'),L('ع','medial','sukûn',"'"),L('م','medial','fatha','ma'),L('ل','final','sukûn','l')],[]),
+      W('zl31','مِثْقَالَ','mithqāla','un atome de',[L('م','initial','kasra','mi'),L('ث','medial','sukûn','th'),L('ق','medial','fatha','qā'),L('ا','medial','—','ā'),L('ل','final','fatha','la')],['mad','qalqala']),
+      W('zl32','ذَرَّةٍ','dharratin','atome',[L('ذ','initial','fatha','dhar'),L('ر','medial','shaddah+kasra','ra'),L('ة','final','tanwin kasra','tin')],[]),
+      W('zl33','شَرًّا','sharran','de mal',[L('ش','initial','fatha','sha'),L('ر','medial','shaddah+tanwin fatha','rran'),L('ا','final','—','ā')],[]),
+      W('zl34','يَرَهُ','yarahu','le verra',[L('ي','initial','fatha','ya'),L('ر','initial','fatha','ra'),L('ه','final','damma','hu')],[]),
+    ]},
+  ]},
+  asr:{id:'asr',name:"Al-'Asr",nameAr:'العَصر',num:103,verses:[
+    {v:1,label:'الآية ١',tr:"Par le Temps",words:[
+      W('as01','وَالْعَصْرِ','wa-l-ʿaṣri','Par le Temps',[L('و','initial','fatha','wa'),L('ا','initial','—','al'),L('ل','medial','sukûn','l'),L('ع','initial','fatha',"'a"),L('ص','medial','sukûn','ṣ'),L('ر','final','kasra','ri')],['lam_qamar']),
+    ]},{v:2,label:'الآية ٢',tr:"L'homme est vraiment en perdition",words:[
+      W('as02','إِنَّ','inna','certes',[L('ا','initial','kasra','i'),L('ن','medial','shaddah+fatha','nna'),L('ن','final','—','—')],[]),
+      W('as03','الْإِنسَانَ','al-insāna',"l'homme",[L('ا','initial','—','al'),L('ل','medial','sukûn','l'),L('ا','initial','kasra','in'),L('ن','medial','sukûn','n'),L('س','medial','fatha','sā'),L('ا','medial','—','ā'),L('ن','final','fatha','na')],['lam_qamar','mad','ikhfa']),
+      W('as04','لَفِي','lafī','est vraiment dans',[L('ل','initial','fatha','la'),L('ف','medial','kasra','fī'),L('ي','final','—','ī')],['mad']),
+      W('as05','خُسْرٍ','khusrin','la perdition',[L('خ','initial','damma','khu'),L('س','medial','sukûn','s'),L('ر','final','tanwin kasra','rin')],[]),
+    ]},{v:3,label:'الآية ٣',tr:'Sauf ceux qui croient, font les bonnes œuvres et se recommandent la vérité et la patience',words:[
+      W('as06','إِلَّا','illā','sauf',[L('ا','initial','kasra','i'),L('ل','medial','shaddah+fatha','llā'),L('ا','final','—','ā')],['mad']),
+      W('as07','الَّذِينَ','alladhīna','ceux qui',[L('ا','initial','—','al'),L('ل','medial','shaddah','ll'),L('ذ','medial','kasra','dhi'),L('ي','medial','—','y'),L('ن','final','fatha','na')],['lam_shams','mad']),
+      W('as08','آمَنُوا','āmanū','croient',[L('ا','initial','—','ā'),L('م','medial','fatha','ma'),L('ن','medial','damma','nū'),L('و','final','—','w')],['mad']),
+      W('as09','وَعَمِلُوا','wa-ʿamilū','et font',[L('و','initial','fatha','wa'),L('ع','initial','fatha',"'a"),L('م','medial','kasra','mi'),L('ل','medial','damma','lū'),L('و','final','—','w')],['mad']),
+      W('as10','الصَّالِحَاتِ','aṣ-ṣāliḥāti','les bonnes œuvres',[L('ا','initial','—','aṣ'),L('ل','medial','—','ṣ'),L('ص','medial','shaddah+fatha','ṣṣā'),L('ل','medial','kasra','li'),L('ح','medial','fatha','ḥā'),L('ا','medial','—','ā'),L('ت','final','kasra','ti')],['lam_shams','mad']),
+      W('as11','وَتَوَاصَوْا','wa-tawāṣaw','et se recommandent',[L('و','initial','fatha','wa'),L('ت','medial','fatha','ta'),L('و','medial','fatha','wā'),L('ا','medial','—','ā'),L('ص','medial','fatha','ṣaw'),L('و','final','—','w')],['mad']),
+      W('as12','بِالْحَقِّ','bi-l-ḥaqqi','la vérité',[L('ب','initial','kasra','bi'),L('ا','initial','—','al'),L('ل','medial','sukûn','l'),L('ح','initial','shaddah+kasra','ḥqi'),L('ق','final','—','—')],['lam_qamar','qalqala']),
+      W('as13','وَتَوَاصَوْا','wa-tawāṣaw','et se recommandent',[L('و','initial','fatha','wa'),L('ت','medial','fatha','ta'),L('و','medial','fatha','wā'),L('ا','medial','—','ā'),L('ص','medial','fatha','ṣaw'),L('و','final','—','w')],['mad']),
+      W('as14','بِالصَّبْرِ','bi-ṣ-ṣabri','la patience',[L('ب','initial','kasra','bi'),L('ا','initial','—','aṣ'),L('ل','medial','—','ṣ'),L('ص','medial','shaddah+fatha','ṣṣa'),L('ب','medial','sukûn','b'),L('ر','final','kasra','ri')],['lam_shams','qalqala']),
+    ]},
+  ]},
+  kawthar:{id:'kawthar',name:'Al-Kawthar',nameAr:'الكَوثَر',num:108,verses:[
+    {v:1,label:'الآية ١',tr:"Nous t'avons donné l'abondance",words:[
+      W('kw01','إِنَّا','innā','certes Nous',[L('ا','initial','kasra','i'),L('ن','medial','shaddah+fatha','nnā'),L('ا','final','—','ā')],['mad']),
+      W('kw02','أَعْطَيْنَاكَ','aʿṭaynāka',"t'avons donné",[L('ا','initial','fatha','a'),L('ع','medial','sukûn',"'"),L('ط','medial','fatha','ṭay'),L('ي','medial','sukûn','y'),L('ن','medial','fatha','nā'),L('ا','medial','—','ā'),L('ك','final','fatha','ka')],['mad']),
+      W('kw03','الْكَوْثَرَ','al-kawthar',"l'abondance",[L('ا','initial','—','al'),L('ل','medial','sukûn','l'),L('ك','initial','fatha','ka'),L('و','medial','sukûn','w'),L('ث','medial','fatha','tha'),L('ر','final','fatha','ra')],['lam_qamar']),
+    ]},{v:2,label:'الآية ٢',tr:'Prie donc ton Seigneur et immole',words:[
+      W('kw04','فَصَلِّ','fa-ṣalli','prie donc',[L('ف','initial','fatha','fa'),L('ص','medial','shaddah+kasra','ṣṣa'),L('ل','medial','—','li'),L('ل','final','—','—')],[]),
+      W('kw05','لِرَبِّكَ','li-rabbika','ton Seigneur',[L('ل','initial','kasra','li'),L('ر','initial','fatha','ra'),L('ب','initial','shaddah+kasra','bbi'),L('ك','final','fatha','ka')],[]),
+      W('kw06','وَانْحَرْ','wa-nḥar','et immole',[L('و','initial','fatha','wa'),L('ا','initial','—','an'),L('ن','medial','sukûn','n'),L('ح','medial','fatha','ḥa'),L('ر','final','sukûn','r')],[]),
+    ]},{v:3,label:'الآية ٣',tr:"C'est ton ennemi qui est sans descendance",words:[
+      W('kw07','إِنَّ','inna','certes',[L('ا','initial','kasra','i'),L('ن','medial','shaddah+fatha','nna'),L('ن','final','—','—')],[]),
+      W('kw08','شَانِئَكَ','shāni\'aka','ton ennemi',[L('ش','initial','fatha','shā'),L('ا','medial','—','ā'),L('ن','medial','kasra','ni'),L('ي','medial','fatha','ya'),L('ك','final','fatha','ka')],['mad']),
+      W('kw09','هُوَ','huwa','lui',[L('ه','initial','damma','hu'),L('و','final','fatha','wa')],[]),
+      W('kw10','الْأَبْتَرُ','al-abtaru','sans descendance',[L('ا','initial','—','al'),L('ل','medial','sukûn','l'),L('ا','initial','fatha','a'),L('ب','medial','sukûn','b'),L('ت','medial','fatha','ta'),L('ر','final','damma','ru')],['lam_qamar','qalqala']),
+    ]},
+  ]},
+  kafirun:{id:'kafirun',name:'Al-Kâfirûn',nameAr:'الكَافِرُون',num:109,verses:[
+    {v:1,label:'الآية ١',tr:'Dis : Ô vous les mécréants',words:[
+      W('kf01','قُلْ','qul','Dis',[L('ق','initial','damma','qu'),L('ل','final','sukûn','l')],[]),
+      W('kf02','يَا','yā','ô',[L('ي','initial','fatha','yā'),L('ا','final','—','ā')],['mad']),
+      W('kf03','أَيُّهَا','ayyuhā','vous',[L('ا','initial','fatha','a'),L('ي','medial','shaddah+damma','yyu'),L('ه','medial','fatha','hā'),L('ا','final','—','ā')],['mad']),
+      W('kf04','الْكَافِرُونَ','al-kāfirūna','les mécréants',[L('ا','initial','—','al'),L('ل','medial','sukûn','l'),L('ك','initial','fatha','kā'),L('ا','medial','—','ā'),L('ف','medial','kasra','fi'),L('ر','medial','damma','rū'),L('و','medial','—','w'),L('ن','final','fatha','na')],['lam_qamar','mad']),
+    ]},{v:2,label:'الآية ٢',tr:'Je nadore pas ce que vous adorez',words:[
+      W('kf05','لَا','lā','ne … pas',[L('ل','initial','fatha','lā'),L('ا','final','—','ā')],['mad']),
+      W('kf06','أَعْبُدُ',"a'budu",'j\'adore',[L('ا','initial','fatha','a'),L('ع','medial','sukûn',"'"),L('ب','medial','damma','bu'),L('د','final','damma','du')],[]),
+      W('kf07','مَا','mā','ce que',[L('م','initial','fatha','mā'),L('ا','final','—','ā')],['mad']),
+      W('kf08','تَعْبُدُونَ','taʿbudūna','vous adorez',[L('ت','initial','fatha','ta'),L('ع','medial','sukûn',"'"),L('ب','medial','damma','bu'),L('د','medial','damma','dū'),L('و','medial','—','w'),L('ن','final','fatha','na')],['mad']),
+    ]},{v:3,label:'الآية ٣',tr:'Et vous nadorerez pas ce que j\'adore',words:[
+      W('kf09','وَلَا','walā','et ne … pas',[L('و','initial','fatha','wa'),L('ل','medial','fatha','lā'),L('ا','final','—','ā')],['mad']),
+      W('kf10','أَنتُمْ','antum','vous',[L('ا','initial','fatha','a'),L('ن','medial','sukûn','n'),L('ت','medial','damma','tu'),L('م','final','sukûn','m')],[]),
+      W('kf11','عَابِدُونَ','ʿābidūna','adorateurs de',[L('ع','initial','fatha',"'ā"),L('ا','medial','—','ā'),L('ب','medial','kasra','bi'),L('د','medial','damma','dū'),L('و','medial','—','w'),L('ن','final','fatha','na')],['mad']),
+      W('kf12','مَا','mā','ce que',[L('م','initial','fatha','mā'),L('ا','final','—','ā')],['mad']),
+      W('kf13','أَعْبُدُ','aʿbudu','j\'adore',[L('ا','initial','fatha','a'),L('ع','medial','sukûn',"'"),L('ب','medial','damma','bu'),L('د','final','damma','du')],[]),
+    ]},{v:4,label:'الآية ٤',tr:'Et je ne serai pas adorateur de ce que vous adorez',words:[
+      W('kf14','وَلَا','walā','et ne … pas',[L('و','initial','fatha','wa'),L('ل','medial','fatha','lā'),L('ا','final','—','ā')],['mad']),
+      W('kf15','أَنَا','anā','je',[L('ا','initial','fatha','a'),L('ن','medial','fatha','nā'),L('ا','final','—','ā')],['mad']),
+      W('kf16','عَابِدٌ','ʿābidun','adorateur',[L('ع','initial','fatha',"'ā"),L('ا','medial','—','ā'),L('ب','medial','tanwin damma','bi'),L('د','final','—','dun')],['mad']),
+      W('kf17','مَّا','mā','ce que',[L('م','initial','shaddah+fatha','mmā'),L('ا','final','—','ā')],['mad']),
+      W('kf18','عَبَدتُّمْ','ʿabadttum','vous avez adoré',[L('ع','initial','fatha',"'a"),L('ب','medial','fatha','ba'),L('د','final','sukûn','d'),L('ت','initial','shaddah+damma','ttu'),L('م','final','sukûn','m')],[]),
+    ]},{v:5,label:'الآية ٥',tr:'Et vous nadorez pas ce que j\'adore',words:[
+      W('kf19','وَلَا','walā','et ne … pas',[L('و','initial','fatha','wa'),L('ل','medial','fatha','lā'),L('ا','final','—','ā')],['mad']),
+      W('kf20','أَنتُمْ','antum','vous',[L('ا','initial','fatha','a'),L('ن','medial','sukûn','n'),L('ت','medial','damma','tu'),L('م','final','sukûn','m')],[]),
+      W('kf21','عَابِدُونَ','ʿābidūna','adorateurs de',[L('ع','initial','fatha',"'ā"),L('ا','medial','—','ā'),L('ب','medial','kasra','bi'),L('د','medial','damma','dū'),L('و','medial','—','w'),L('ن','final','fatha','na')],['mad']),
+      W('kf22','مَا','mā','ce que',[L('م','initial','fatha','mā'),L('ا','final','—','ā')],['mad']),
+      W('kf23','أَعْبُدُ','aʿbudu','j\'adore',[L('ا','initial','fatha','a'),L('ع','medial','sukûn',"'"),L('ب','medial','damma','bu'),L('د','final','damma','du')],[]),
+    ]},{v:6,label:'الآية ٦',tr:'À vous votre religion et à moi la mienne',words:[
+      W('kf24','لَكُمْ','lakum','à vous',[L('ل','initial','fatha','la'),L('ك','medial','damma','ku'),L('م','final','sukûn','m')],[]),
+      W('kf25','دِينُكُمْ','dīnukum','votre religion',[L('د','initial','kasra','dī'),L('ي','medial','—','y'),L('ن','medial','damma','nu'),L('ك','medial','damma','ku'),L('م','final','sukûn','m')],['mad']),
+      W('kf26','وَلِيَ','wa-liya','et à moi',[L('و','initial','fatha','wa'),L('ل','medial','kasra','li'),L('ي','final','fatha','ya')],[]),
+      W('kf27','دِينِ','dīni','ma religion',[L('د','initial','kasra','dī'),L('ي','medial','—','y'),L('ن','final','kasra','ni')],['mad']),
+    ]},
+  ]},
+  masad:{id:'masad',name:'Al-Masad',nameAr:'المَسَد',num:111,verses:[
+    {v:1,label:'الآية ١',tr:'Périssent les mains d\'Abû Lahab et que lui-même périsse',words:[
+      W('ms01','تَبَّتْ','tabbat','périssent',[L('ت','initial','fatha','ta'),L('ب','medial','shaddah+kasra','bbi'),L('ت','final','sukûn','t')],['qalqala']),
+      W('ms02','يَدَا','yadā','les mains de',[L('ي','initial','fatha','ya'),L('د','final','fatha','dā'),L('ا','final','—','ā')],['mad']),
+      W('ms03','أَبِي','abī','Abou',[L('ا','initial','fatha','a'),L('ب','medial','kasra','bī'),L('ي','final','—','ī')],['mad']),
+      W('ms04','لَهَبٍ','lahabin','Lahab',[L('ل','initial','fatha','la'),L('ه','medial','fatha','ha'),L('ب','final','tanwin kasra','bin')],['qalqala']),
+      W('ms05','وَتَبَّ','wa-tabba','et qu\'il périsse',[L('و','initial','fatha','wa'),L('ت','medial','fatha','ta'),L('ب','medial','shaddah+fatha','bba'),L('ب','final','—','—')],[]),
+    ]},{v:2,label:'الآية ٢',tr:'Sa fortune et ce qu\'il a acquis ne lui ont servi à rien',words:[
+      W('ms06','مَا','mā','ne … à rien',[L('م','initial','fatha','mā'),L('ا','final','—','ā')],['mad']),
+      W('ms07','أَغْنَىٰ','aghnā','servi',[L('ا','initial','fatha','a'),L('غ','medial','sukûn','gh'),L('ن','medial','fatha','nā'),L('ى','final','—','ā')],['mad']),
+      W('ms08','عَنْهُ','ʿanhu','à lui',[L('ع','initial','fatha',"'a"),L('ن','medial','sukûn','n'),L('ه','final','damma','hu')],[]),
+      W('ms09','مَالُهُ','māluhu','sa fortune',[L('م','initial','fatha','mā'),L('ا','medial','—','ā'),L('ل','medial','damma','lu'),L('ه','final','damma','hu')],['mad']),
+      W('ms10','وَمَا','wamā','et ce que',[L('و','initial','fatha','wa'),L('م','initial','fatha','mā'),L('ا','final','—','ā')],['mad']),
+      W('ms11','كَسَبَ','kasaba','il a acquis',[L('ك','initial','fatha','ka'),L('س','medial','fatha','sa'),L('ب','final','fatha','ba')],['qalqala']),
+    ]},{v:3,label:'الآية ٣',tr:'Il brûlera dans un feu aux flammes vives',words:[
+      W('ms12','سَيَصْلَىٰ','sa-yaṣlā','il brûlera',[L('س','initial','fatha','sa'),L('ي','medial','fatha','ya'),L('ص','medial','sukûn','ṣ'),L('ل','medial','fatha','lā'),L('ى','final','—','ā')],['mad']),
+      W('ms13','نَارًا','nāran','un feu',[L('ن','initial','fatha','nā'),L('ا','medial','—','ā'),L('ر','final','tanwin fatha','ran')],['mad']),
+      W('ms14','ذَاتَ','dhāta','aux',[L('ذ','initial','fatha','dhā'),L('ا','medial','—','ā'),L('ت','final','fatha','ta')],['mad']),
+      W('ms15','لَهَبٍ','lahabin','flammes vives',[L('ل','initial','fatha','la'),L('ه','medial','fatha','ha'),L('ب','final','tanwin kasra','bin')],['qalqala']),
+    ]},{v:4,label:'الآية ٤',tr:'Ainsi que sa femme porteuse de bois',words:[
+      W('ms16','وَامْرَأَتُهُ','wa-mra\'atuhu','et sa femme',[L('و','initial','fatha','wa'),L('ا','initial','—','am'),L('م','medial','sukûn','m'),L('ر','initial','fatha','ra'),L('ا','medial','fatha','a'),L('ت','medial','damma','tu'),L('ه','final','damma','hu')],['mad']),
+      W('ms17','حَمَّالَةَ','ḥammālata','porteuse de',[L('ح','initial','fatha','ḥam'),L('م','medial','shaddah+fatha','mā'),L('ا','medial','—','ā'),L('ل','medial','fatha','la'),L('ة','final','fatha','ta')],['mad']),
+      W('ms18','الْحَطَبِ','al-ḥaṭabi','bois',[L('ا','initial','—','al'),L('ل','medial','sukûn','l'),L('ح','initial','fatha','ḥa'),L('ط','medial','fatha','ṭa'),L('ب','final','kasra','bi')],['lam_qamar','qalqala']),
+    ]},{v:5,label:'الآية ٥',tr:'Elle aura au cou une corde de fibres de palmier',words:[
+      W('ms19','فِي','fī','au',[L('ف','initial','kasra','fī'),L('ي','final','—','ī')],['mad']),
+      W('ms20','جِيدِهَا','jīdihā','cou de',[L('ج','initial','kasra','jī'),L('ي','medial','—','y'),L('د','final','kasra','di'),L('ه','initial','fatha','hā'),L('ا','final','—','ā')],['mad']),
+      W('ms21','حَبْلٌ','ḥablun','une corde',[L('ح','initial','fatha','ḥa'),L('ب','medial','sukûn','b'),L('ل','final','tanwin damma','lun')],['qalqala']),
+      W('ms22','مِّن','min','de',[L('م','initial','shaddah+kasra','mmi'),L('ن','final','sukûn','n')],[]),
+      W('ms23','مَّسَدٍ','masadin','fibres de palmier',[L('م','initial','shaddah+fatha','mma'),L('س','medial','fatha','sa'),L('د','final','tanwin kasra','din')],[]),
+    ]},
+  ]},
+}; // fin SURAHS
+
+// ══════════════════════════════
+//  FILIÈRE
+// ══════════════════════════════
+let FILIERE = 'A'; // 'A' ou 'B'
+
+// Pour filière B, Al-Bayyinah = versets 1-4 seulement
+function versesForFiliere(surah){
+  if(surah.id==='bayyinah' && FILIERE==='B'){
+    return surah.verses.slice(0,4);
+  }
+  return surah.verses;
+}
+
+function setFiliere(f, btn){
+  FILIERE = f;
+  document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  const note = document.getElementById('filiere-note');
+  if(note) note.textContent = f==='A'
+    ? 'Al-Bayyinah : 8 versets complets'
+    : 'Al-Bayyinah : versets 1-4 uniquement';
+  // Rebuild current surah view
+  buildSourateTab();
+  document.getElementById('detail-empty').style.display='';
+  document.getElementById('detail-panel').style.display='none';
+  currentWord=null;
+  updateProgress();
+}
+
+// ══════════════════════════════
+//  ÉTAT
+// ══════════════════════════════
+let CS = SURAHS.fatiha;
+let currentWord=null, currentLetIdx=0;
+const studied={};
+const quizStats={};
+const revStats={};
+Object.keys(SURAHS).forEach(k=>{studied[k]=new Set();quizStats[k]={good:0,bad:0,total:0};revStats[k]={good:0,bad:0};});
+let quizType='letter';
+let quizQ=null, quizIdx=0, quizList=[], quizGood=0, quizBad=0;
+let revList=[], revIdx=0, revRevealed=false;
+
+const allWords=s=>versesForFiliere(s).flatMap(v=>v.words);
+const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;};
+
+// ══════════════════════════════
+//  INIT
+// ══════════════════════════════
+function init(){buildSourateTab();buildAlphabet();buildDiacritics();buildTajwidTab();}
+
+// ══════════════════════════════
+//  SOURATE TAB
+// ══════════════════════════════
+function buildSourateTab(){
+  const col=document.getElementById('fatiha-col');col.innerHTML='';
+  // Show extract note if applicable
+  if(CS.extract){
+    const note=document.createElement('div');
+    note.className='extract-note';
+    note.innerHTML='✂️ <strong>Extrait — verset 1 uniquement</strong> · '+CS.extractNote;
+    col.appendChild(note);
+  }
+  if(CS.id==='bayyinah' && FILIERE==='B'){
+    const note=document.createElement('div');
+    note.className='extract-note';
+    note.innerHTML='📚 <strong>Filière B</strong> — Versets 1 à 4 · Les versets 5 à 8 sont réservés à la Filière A';
+    col.appendChild(note);
+  }
+  versesForFiliere(CS).forEach(verse=>{
+    const vb=document.createElement('div');vb.className='vblock';
+    vb.innerHTML=`<div class="vhead"><span class="vlabel ar">${verse.label}</span><span class="vtr">${verse.tr}</span></div>`;
+    const wr=document.createElement('div');wr.className='vwords';
+    verse.words.forEach(word=>{
+      const btn=document.createElement('button');btn.className='wbtn ar';btn.id='wb-'+word.id;btn.title=word.tr;
+      let dots='';
+      if(word.rules&&word.rules.length)dots='<div class="rdots">'+word.rules.map(r=>`<span class="rdot" style="background:${TAJWID[r]?TAJWID[r].col:'#888'}"></span>`).join('')+'</div>';
+      btn.innerHTML=word.ar+dots;
+      if(studied[CS.id].has(word.id))btn.classList.add('done');
+      btn.onclick=()=>selectWord(word);
+      wr.appendChild(btn);
+    });
+    vb.appendChild(wr);col.appendChild(vb);
+  });
+  document.getElementById('detail-empty').style.display='';
+  document.getElementById('detail-panel').style.display='none';
+  currentWord=null;updateProgress();
+}
+
+function selectWord(word){
+  if(currentWord){const pb=document.getElementById('wb-'+currentWord.id);if(pb){pb.classList.remove('sel');if(studied[CS.id].has(currentWord.id))pb.classList.add('done');}}
+  currentWord=word;currentLetIdx=0;studied[CS.id].add(word.id);
+  const btn=document.getElementById('wb-'+word.id);if(btn){btn.classList.add('sel');btn.classList.remove('done');}
+  updateProgress();
+  document.getElementById('detail-empty').style.display='none';
+  document.getElementById('detail-panel').style.display='block';
+  renderDetail();
+}
+
+function updateProgress(){
+  const aw=allWords(CS),n=studied[CS.id].size,pct=Math.round((n/aw.length)*100);
+  document.getElementById('progress-bar').style.width=pct+'%';
+  document.getElementById('progress-text').textContent=`${n} / ${aw.length} mots — ${pct}%`;
+  document.getElementById('progress-surah-name').textContent=CS.name;
+  document.getElementById('progress-text').style.color=pct===100?'#1B8A7A':'#8BA0C4';
+}
+
+function renderDetail(){
+  const aw=allWords(CS),wi=aw.findIndex(w=>w.id===currentWord.id);
+  const panel=document.getElementById('detail-panel');
+  panel.innerHTML=`<div id="word-header"><div id="word-nav"><button class="nbtn" onclick="navWord(-1)" ${wi<=0?'disabled':''}>← Préc.</button><span class="lc">Mot ${wi+1}/${aw.length}</span><button class="nbtn" onclick="navWord(1)" ${wi>=aw.length-1?'disabled':''}>Suiv. →</button></div><div class="ar" id="word-ar">${currentWord.ar}</div><div id="word-trl">${currentWord.trl}</div><div id="word-tr">« ${currentWord.tr} »</div></div><div id="letter-strip"><div id="strip-label">Décomposition lettre par lettre →</div><div id="letters-row"></div></div><div id="letter-detail"></div>`;
+  const row=document.getElementById('letters-row');
+  currentWord.ls.forEach((l,i)=>{
+    const li=LETTERS[l.k];
+    const tile=document.createElement('button');tile.className='ltile'+(i===0?' sel':'');
+    tile.innerHTML=`<div class="ar ltile-ar" style="color:${i===0?'#E8C068':'#F2E2B8'}">${l.k}</div><div class="ltile-pos" style="color:${PC[l.p]}">${PL[l.p].fr}</div><div class="ltile-name">${li?li.name:'?'}</div>`;
+    tile.onclick=()=>selectLetter(i);row.appendChild(tile);
+  });
+  renderLetterDetail();
+}
+
+function selectLetter(idx){
+  currentLetIdx=idx;renderLetterDetail();
+  document.querySelectorAll('.ltile').forEach((t,i)=>{t.classList.toggle('sel',i===idx);const ar=t.querySelector('.ltile-ar');if(ar)ar.style.color=i===idx?'#E8C068':'#F2E2B8';});
+}
+
+function renderLetterDetail(){
+  const ct=document.getElementById('letter-detail');if(!ct||!currentWord)return;
+  const l=currentWord.ls[currentLetIdx],li=LETTERS[l.k];if(!li)return;
+  const total=currentWord.ls.length;
+  const formsHtml=Object.entries(li.forms).map(([pos,form])=>{
+    const isNow=l.p===pos,pc=PC[pos];
+    return `<div class="fcard" style="background:${isNow?pc+'18':'rgba(255,255,255,.02)'};border-color:${isNow?pc:'rgba(255,255,255,.07)'};box-shadow:${isNow?'0 0 10px '+pc+'26':'none'}"><div class="fcard-pos" style="color:${pc}">${PL[pos].fr}</div><div class="ar fcard-ar ${isNow?'hi':''}">${form}</div><div class="ar fcard-arl">${PL[pos].ar}</div>${isNow?`<div class="fcard-badge" style="color:${pc}">✓</div>`:''}</div>`;
+  }).join('');
+  let tjHtml='';
+  if(currentWord.rules&&currentWord.rules.length){
+    tjHtml=`<div id="tajwid-in-detail"><div class="tjd-label">Règles de tajwîd dans ce mot</div>${currentWord.rules.map(r=>{const tj=TAJWID[r];if(!tj)return'';return`<div class="trule" style="background:${tj.col}10;border:1px solid ${tj.col}28"><div class="trule-icon">${tj.icon}</div><div><div class="trule-name" style="color:${tj.col}">${tj.name}</div><div class="ar trule-name-ar" style="color:${tj.col}BB">${tj.nameAr}</div><div class="trule-desc">${tj.desc.slice(0,85)}${tj.desc.length>85?'…':''}</div></div></div>`;}).join('')}</div>`;
+  }
+  ct.innerHTML=`<div id="letter-nav"><button class="nbtn" onclick="selectLetter(${currentLetIdx-1})" ${currentLetIdx<=0?'disabled':''}>← Préc.</button><span class="lc">${currentLetIdx+1}/${total}</span><button class="nbtn" onclick="selectLetter(${currentLetIdx+1})" ${currentLetIdx>=total-1?'disabled':''}>Suiv. →</button></div><div id="letter-id"><div class="ar" id="letter-big">${l.k}</div><div><div class="lname">${li.name}</div><div class="ar lname-ar">${li.nameAr}</div><div class="lph">Son : <em style="color:#E8C068">${li.ph}</em></div><div><span class="posbadge" style="background:${PC[l.p]}22;color:${PC[l.p]}">Position ${PL[l.p].fr}</span></div></div></div>${l.d&&l.d!=='—'?`<div class="lvowel"><strong>Voyellation :</strong> ${l.d}${l.s?` → son : <em style="color:#E8C068">${l.s}</em>`:''}</div>`:''}${li.note?`<div class="lnote">ℹ️ ${li.note}</div>`:''}<div id="forms-label">Les 4 formes positionnelles</div><div id="forms-row">${formsHtml}</div>${tjHtml}`;
+}
+
+function navWord(dir){const aw=allWords(CS),wi=aw.findIndex(w=>w.id===currentWord.id),nw=wi+dir;if(nw>=0&&nw<aw.length)selectWord(aw[nw]);}
+
+// ══════════════════════════════
+//  QUIZ
+// ══════════════════════════════
+function setQuizType(t,btn){
+  quizType=t;
+  document.querySelectorAll('.qtt').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  const descs={letter:'Une forme de lettre s\'affiche → identifiez son nom parmi 4 choix',word:'Le mot arabe s\'affiche → tapez ses lettres dans l\'ordre correct',hunt:'Une lettre s\'affiche → retrouvez TOUS les mots de la sourate qui la contiennent',position:'Un mot s\'affiche avec une lettre surlignée → identifiez sa position dans le mot',sameletter:'4 formes s\'affichent → trouvez l\'intrus (la lettre différente des trois autres)'};
+  const d=document.getElementById('quiz-desc');if(d)d.textContent=descs[t]||'';
+  startQuiz();
+}
+
+function startQuiz(){
+  const aw=allWords(CS);
+  if(quizType==='letter'){
+    const pairs=[];
+    aw.forEach(word=>word.ls.forEach(l=>{if(LETTERS[l.k])pairs.push({k:l.k,p:l.p,word});}));
+    quizList=shuffle(pairs).slice(0,Math.min(20,pairs.length));
+  } else if(quizType==='word'){
+    quizList=shuffle([...aw]).slice(0,Math.min(15,aw.length));
+  } else if(quizType==='hunt'){
+    const lCount={};
+    aw.forEach(w=>w.ls.forEach(l=>{if(LETTERS[l.k])lCount[l.k]=(lCount[l.k]||0)+1;}));
+    const targets=shuffle(Object.entries(lCount).filter(([k,v])=>v>=2).map(([k])=>k)).slice(0,8);
+    quizList=targets.map(k=>({k,targetWords:aw.filter(w=>w.ls.some(l=>l.k===k))}));
+  } else if(quizType==='position'){
+    const pairs=[];
+    aw.forEach(word=>word.ls.forEach((l,i)=>{if(LETTERS[l.k])pairs.push({word,letterIdx:i,l});}));
+    quizList=shuffle(pairs).slice(0,Math.min(18,pairs.length));
+  } else if(quizType==='sameletter'){
+    const usedLetters=[...new Set(aw.flatMap(w=>w.ls.map(l=>l.k)))];
+    const pool=[];
+    usedLetters.forEach(k=>{
+      const li=LETTERS[k];if(!li)return;
+      const occs=[];
+      aw.forEach(w=>w.ls.forEach(l=>{if(l.k===k)occs.push({form:li.forms[l.p],pos:l.p,word:w,k});}));
+      if(occs.length>=2)pool.push({k,occs});
+    });
+    quizList=shuffle(pool).slice(0,Math.min(12,pool.length)).map(item=>{
+      const picked=shuffle(item.occs).slice(0,3);
+      const otherLetters=shuffle(usedLetters.filter(k2=>k2!==item.k));
+      let intruder=null;
+      for(const k2 of otherLetters){
+        const li2=LETTERS[k2];if(!li2)continue;
+        const occs2=aw.flatMap(w=>w.ls.filter(l=>l.k===k2).map(l=>({form:li2.forms[l.p],pos:l.p,word:w,k:k2})));
+        if(occs2.length>0){intruder=occs2[0];break;}
+      }
+      if(!intruder||picked.length<3)return null;
+      return {mainLetter:item.k,correct:picked,intruder};
+    }).filter(Boolean);
+  }
+  quizIdx=0;quizGood=0;quizBad=0;
+  if(quizList.length===0){
+    document.getElementById('quiz-content').innerHTML=`<div class="quiz-card"><div class="quiz-end"><div class="rev-empty-big">📖</div><div style="font-size:.9rem;color:#8BA0C4;margin-top:8px">Explorez d'abord des mots dans l'onglet <strong>Sourate</strong></div></div></div>`;
+    return;
+  }
+  if(quizType==='hunt') renderHunt();
+  else renderQuiz();
+}
+
+function renderQuiz(){
+  const ct=document.getElementById('quiz-content');
+  if(quizIdx>=quizList.length){
+    const pct=quizList.length?Math.round((quizGood/quizList.length)*100):0;
+    quizStats[CS.id].good+=quizGood;quizStats[CS.id].bad+=quizBad;quizStats[CS.id].total+=quizList.length;
+    ct.innerHTML=`<div class="quiz-card"><div class="quiz-end"><div class="quiz-end-score">${quizGood}/${quizList.length}</div><div class="quiz-end-label">${pct>=80?'🌟 Excellent !':pct>=60?'👍 Bien !':'📚 Continuez l\'exploration'}<br><span style="font-size:.78rem;color:#4A5868">Score : ${pct}%</span></div><button class="quiz-restart-btn" onclick="startQuiz()">🔄 Recommencer</button><button class="quiz-restart-btn" onclick="showTab('sourate',document.querySelector('.tab'))">📖 Revoir la sourate</button></div></div>`;
+    return;
+  }
+  const q=quizList[quizIdx];quizQ=q;
+  if(quizType==='letter') renderLetterQuiz(q);
+  else if(quizType==='word') renderWordQuiz(q);
+  else if(quizType==='position') renderPositionQuiz(q);
+  else if(quizType==='sameletter') renderSameLetterQuiz(q);
+}
+
+// ═══ CHASSE À LA LETTRE ═══
+let huntFound=new Set(),huntTarget=null,huntTargetWords=[];
+function renderHunt(){
+  const ct=document.getElementById('quiz-content');
+  if(quizIdx>=quizList.length){
+    const pct=quizList.length?Math.round((quizGood/quizList.length)*100):0;
+    ct.innerHTML=`<div class="quiz-card"><div class="quiz-end"><div class="quiz-end-score">${quizGood}/${quizList.length}</div><div class="quiz-end-label">${pct>=80?'🌟 Excellent !':pct>=60?'👍 Bien !':'📚 Continuez la pratique'}<br><span style="font-size:.78rem;color:#4A5868">Score : ${pct}%</span></div><button class="quiz-restart-btn" onclick="startQuiz()">🔄 Recommencer</button></div></div>`;
+    return;
+  }
+  const q=quizList[quizIdx];
+  huntTarget=q.k;huntTargetWords=q.targetWords;huntFound=new Set();
+  const li=LETTERS[huntTarget];
+  const aw=allWords(CS);
+  ct.innerHTML=`<div class="quiz-card">
+    <div class="quiz-header">
+      <div class="quiz-score-bar"><span>Lettre ${quizIdx+1}/${quizList.length}</span><span><span class="quiz-score-good">✓${quizGood}</span> &nbsp; <span class="quiz-score-bad">✗${quizBad}</span></span></div>
+      <div class="hunt-target">
+        <div style="font-size:.72rem;color:#8BA0C4;margin-bottom:5px">Retrouvez tous les mots contenant cette lettre :</div>
+        <div class="ar hunt-letter">${li.forms.isolated}</div>
+        <div style="font-size:.88rem;color:#C9973A;margin-top:2px">${li.name} &nbsp;·&nbsp; <span class="ar">${li.nameAr}</span></div>
+        <div id="hunt-counter" class="hunt-counter">0 / ${huntTargetWords.length} mots trouvés</div>
+      </div>
+    </div>
+    <div class="quiz-body">
+      <div class="hunt-words" id="hunt-words">${aw.map((w,wi)=>`<button class="hwbtn ar" id="hw${wi}">${w.ar}</button>`).join('')}</div>
+      <div class="quiz-feedback" id="quiz-feedback"></div>
+    </div>
+  </div>`;
+  aw.forEach((w,wi)=>{document.getElementById('hw'+wi).onclick=()=>huntPick(wi);});
+}
+
+function huntPick(wi){
+  const aw=allWords(CS);const word=aw[wi];
+  const btn=document.getElementById('hw'+wi);
+  if(!btn||btn.disabled)return;
+  const matchLetters=word.ls.filter(l=>l.k===huntTarget);
+  if(matchLetters.length>0){
+    huntFound.add(word.id);btn.classList.add('found');btn.disabled=true;
+    const posStr=matchLetters.map(l=>PL[l.p].fr).join(', ');
+    const formStr=LETTERS[huntTarget].forms[matchLetters[0].p];
+    btn.innerHTML=word.ar+`<span class="hunt-form-hint">${formStr} — ${posStr}</span>`;
+    document.getElementById('hunt-counter').textContent=`${huntFound.size} / ${huntTargetWords.length} mots trouvés`;
+    if(huntFound.size===huntTargetWords.length){
+      quizGood++;
+      document.getElementById('quiz-feedback').className='quiz-feedback quiz-fb-ok';
+      document.getElementById('quiz-feedback').innerHTML=`✓ Parfait ! Tous les mots trouvés. <span class="ar" style="font-size:1.1rem;color:#E8C068">${LETTERS[huntTarget].forms.isolated}</span> apparaît en ${huntTargetWords.length} endroit(s) sous des formes différentes.`;
+      document.querySelectorAll('.hwbtn:not(.found)').forEach(b=>b.disabled=true);
+      const nb=document.createElement('button');nb.className='quiz-next-btn';nb.textContent=quizIdx+1<quizList.length?'Lettre suivante →':'Voir le résultat';nb.onclick=()=>{quizIdx++;renderHunt();};document.getElementById('quiz-feedback').after(nb);
+    }
+  } else {
+    quizBad++;btn.classList.add('wrong-flash');
+    setTimeout(()=>btn.classList.remove('wrong-flash'),500);
+    const fb=document.getElementById('quiz-feedback');fb.className='quiz-feedback quiz-fb-ko';
+    fb.textContent=`✗ Ce mot ne contient pas ${LETTERS[huntTarget]?LETTERS[huntTarget].name:huntTarget}`;
+    setTimeout(()=>{if(fb.className.includes('ko'))fb.textContent='';},1400);
+  }
+}
+
+// ═══ QUELLE POSITION ? ═══
+function renderPositionQuiz(q){
+  const li=LETTERS[q.l.k];
+  const positions=['initial','medial','final','isolated'];
+  const choices=shuffle(positions);
+  const wordDisplay=q.word.ls.map((l,i)=>{
+    const isTarget=(i===q.letterIdx);
+    return `<span style="${isTarget?'color:#E8C068;background:rgba(201,151,58,.18);border-radius:5px;padding:0 3px;':'color:#8BA0C4;'}">${l.k}</span>`;
+  }).join('');
+  document.getElementById('quiz-content').innerHTML=`<div class="quiz-card">
+    <div class="quiz-header">
+      <div class="quiz-score-bar"><span>Question ${quizIdx+1}/${quizList.length}</span><span><span class="quiz-score-good">✓${quizGood}</span> &nbsp; <span class="quiz-score-bad">✗${quizBad}</span></span></div>
+      <div class="quiz-question-label">Quelle est la position de la lettre <span style="color:#E8C068">${q.l.k}</span> surlignée ?</div>
+      <div class="ar pos-word-display">${wordDisplay}</div>
+      <div class="pos-hint">${q.word.trl} — « ${q.word.tr} »</div>
+    </div>
+    <div class="quiz-body">
+      <div class="pos-choices">${choices.map((pos,i)=>`<button class="pqchoice" id="pqc${i}"><span style="font-size:.95rem;font-weight:600">${PL[pos].fr}</span><br><span class="ar" style="font-size:.95rem;color:#C9973A">${PL[pos].ar}</span></button>`).join('')}</div>
+      <div class="quiz-feedback" id="quiz-feedback"></div>
+    </div>
+  </div>`;
+  choices.forEach((pos,i)=>{document.getElementById('pqc'+i).onclick=()=>answerPosQuiz(pos===q.l.p,i,pos,q.l.p,q.l.k);});
+}
+
+function answerPosQuiz(correct,idx,chosen,actual,letterKey){
+  document.querySelectorAll('.pqchoice').forEach(b=>b.disabled=true);
+  const li=LETTERS[letterKey];
+  if(correct){quizGood++;document.getElementById('pqc'+idx).classList.add('correct');document.getElementById('quiz-feedback').className='quiz-feedback quiz-fb-ok';document.getElementById('quiz-feedback').innerHTML=`✓ Correct ! <span class="ar" style="color:#E8C068">${letterKey}</span> est bien en position <strong>${PL[actual].fr}</strong> → forme <span class="ar" style="font-size:1.15rem;color:#E8C068">${li?li.forms[actual]:''}</span>`;}
+  else{quizBad++;document.getElementById('pqc'+idx).classList.add('wrong');document.getElementById('quiz-feedback').className='quiz-feedback quiz-fb-ko';document.getElementById('quiz-feedback').innerHTML=`✗ C'était la position <strong>${PL[actual].fr}</strong> → forme <span class="ar" style="font-size:1.15rem;color:#E8C068">${li?li.forms[actual]:''}</span>`;}
+  const nb=document.createElement('button');nb.className='quiz-next-btn';nb.textContent=quizIdx+1<quizList.length?'Question suivante →':'Voir le résultat';nb.onclick=()=>{quizIdx++;renderQuiz();};document.getElementById('quiz-feedback').after(nb);
+}
+
+// ═══ MÊME LETTRE ? ═══
+function renderSameLetterQuiz(q){
+  const all=shuffle([...q.correct,q.intruder]);
+  const intIdx=all.findIndex(x=>x.k===q.intruder.k&&x.pos===q.intruder.pos&&x.word.id===q.intruder.word.id);
+  window._sl={intIdx,intruderK:q.intruder.k,mainK:q.mainLetter};
+  document.getElementById('quiz-content').innerHTML=`<div class="quiz-card">
+    <div class="quiz-header">
+      <div class="quiz-score-bar"><span>Question ${quizIdx+1}/${quizList.length}</span><span><span class="quiz-score-good">✓${quizGood}</span> &nbsp; <span class="quiz-score-bad">✗${quizBad}</span></span></div>
+      <div class="quiz-question-label">3 de ces formes sont la <strong>même lettre</strong>. Touchez <strong>l'intrus</strong></div>
+    </div>
+    <div class="quiz-body">
+      <div class="sl-choices">${all.map((item,i)=>`<button class="slchoice" id="slc${i}">
+        <span class="ar slc-ar">${item.form}</span>
+        <span class="slc-pos" style="color:${PC[item.pos]}">${PL[item.pos].fr}</span>
+        <span class="ar slc-word" style="font-size:.6rem">${item.word.ar}</span>
+      </button>`).join('')}</div>
+      <div class="quiz-feedback" id="quiz-feedback"></div>
+    </div>
+  </div>`;
+  all.forEach((item,i)=>{document.getElementById('slc'+i).onclick=()=>answerSLQuiz(i===intIdx,i);});
+}
+
+function answerSLQuiz(correct,idx){
+  document.querySelectorAll('.slchoice').forEach(b=>b.disabled=true);
+  const sl=window._sl;
+  const mainLi=LETTERS[sl.mainK],intLi=LETTERS[sl.intruderK];
+  if(correct){quizGood++;document.getElementById('slc'+idx).classList.add('correct');document.getElementById('quiz-feedback').className='quiz-feedback quiz-fb-ok';document.getElementById('quiz-feedback').innerHTML=`✓ Exact ! L'intrus est <strong>${intLi?intLi.name:'?'}</strong> <span class="ar" style="color:#E8C068">${intLi?intLi.forms.isolated:''}</span>. Les trois autres sont <strong>${mainLi?mainLi.name:'?'}</strong> <span class="ar" style="color:#E8C068">${mainLi?mainLi.forms.isolated:''}</span> sous 3 formes différentes.`;}
+  else{quizBad++;document.getElementById('slc'+idx).classList.add('wrong');document.getElementById('slc'+sl.intIdx).classList.add('correct');document.getElementById('quiz-feedback').className='quiz-feedback quiz-fb-ko';document.getElementById('quiz-feedback').innerHTML=`✗ L'intrus était <strong>${intLi?intLi.name:'?'}</strong> <span class="ar" style="color:#E8C068">${intLi?intLi.forms.isolated:''}</span> — les autres étaient toutes <strong>${mainLi?mainLi.name:'?'}</strong> <span class="ar" style="color:#E8C068">${mainLi?mainLi.forms.isolated:''}</span>.`;}
+  const nb=document.createElement('button');nb.className='quiz-next-btn';nb.textContent=quizIdx+1<quizList.length?'Question suivante →':'Voir le résultat';nb.onclick=()=>{quizIdx++;renderQuiz();};document.getElementById('quiz-feedback').after(nb);
+}
+
+function renderLetterQuiz(q){
+  const li=LETTERS[q.k];
+  const allNames=Object.keys(LETTERS).map(k=>({k,name:LETTERS[k].name,nameAr:LETTERS[k].nameAr}));
+  const wrongPool=shuffle(allNames.filter(x=>x.k!==q.k));
+  const choices=shuffle([{k:q.k,name:li.name,nameAr:li.nameAr,correct:true},...wrongPool.slice(0,3).map(x=>({...x,correct:false}))]);
+  const form=li.forms[q.p]||q.k;
+  document.getElementById('quiz-content').innerHTML=`
+  <div class="quiz-card">
+    <div class="quiz-header">
+      <div class="quiz-score-bar"><span>Question ${quizIdx+1}/${quizList.length}</span><span><span class="quiz-score-good">✓${quizGood}</span> &nbsp; <span class="quiz-score-bad">✗${quizBad}</span></span></div>
+      <div class="quiz-question-label">Quelle est cette lettre ?</div>
+      <div class="ar quiz-big-letter">${form}</div>
+      <div style="font-size:.68rem;color:#8BA0C4;text-align:center;margin-top:-5px">Forme : ${PL[q.p].fr}</div>
+    </div>
+    <div class="quiz-body">
+      <div class="quiz-choices">${choices.map((c,i)=>`<button class="qchoice" id="qc${i}" onclick="answerLetterQuiz(${c.correct},${i},'${c.k}')"><span class="ar qc-ar">${LETTERS[c.k].forms.isolated}</span><span class="qc-fr">${c.name}</span></button>`).join('')}</div>
+      <div class="quiz-feedback" id="quiz-feedback"></div>
+    </div>
+  </div>`;
+}
+
+function answerLetterQuiz(correct,idx,key){
+  document.querySelectorAll('.qchoice').forEach(b=>b.disabled=true);
+  if(correct){quizGood++;document.getElementById('qc'+idx).classList.add('correct');document.getElementById('quiz-feedback').className='quiz-feedback quiz-fb-ok';document.getElementById('quiz-feedback').textContent='✓ Correct !';}
+  else{quizBad++;document.getElementById('qc'+idx).classList.add('wrong');const li=LETTERS[quizQ.k];document.getElementById('quiz-feedback').className='quiz-feedback quiz-fb-ko';document.getElementById('quiz-feedback').innerHTML=`✗ C'était : <strong>${li.name}</strong> <span class="ar">${li.forms.isolated}</span>`;}
+  const nb=document.createElement('button');nb.className='quiz-next-btn';nb.textContent=quizIdx+1<quizList.length?'Question suivante →':'Voir le résultat';nb.onclick=()=>{quizIdx++;renderQuiz();};document.getElementById('quiz-feedback').after(nb);
+}
+
+// Word quiz state
+let wqAnswer=[], wqShuffled=[], wqCorrect=false;
+function renderWordQuiz(word){
+  wqAnswer=[];wqCorrect=false;
+  const letters=[...word.ls];
+  wqShuffled=shuffle(letters.map((l,i)=>({...l,origIdx:i})));
+  document.getElementById('quiz-content').innerHTML=`
+  <div class="quiz-card">
+    <div class="quiz-header">
+      <div class="quiz-score-bar"><span>Question ${quizIdx+1}/${quizList.length}</span><span><span class="quiz-score-good">✓${quizGood}</span> &nbsp; <span class="quiz-score-bad">✗${quizBad}</span></span></div>
+      <div class="quiz-question-label">Reconstituez ce mot lettre par lettre (droite → gauche)</div>
+      <div class="ar quiz-big-word">${word.ar}</div>
+      <div style="text-align:center;font-size:.82rem;color:#8BA0C4;margin-top:-5px"><em>${word.trl}</em> — « ${word.tr} »</div>
+    </div>
+    <div class="quiz-body">
+      <div style="font-size:.68rem;color:#4A5868;text-align:center;margin-bottom:8px">Touches les lettres dans l'ordre (de droite à gauche) :</div>
+      <div class="wq-answer-slots" id="wq-slots">${word.ls.map(()=>'<div class="wq-slot"></div>').join('')}</div>
+      <div class="wq-tiles" id="wq-tiles">${wqShuffled.map((l,i)=>`<button class="wq-tile ar" id="wqt${i}" onclick="wqPick(${i})">${l.k}</button>`).join('')}</div>
+      <div class="quiz-feedback" id="quiz-feedback"></div>
+    </div>
+  </div>`;
+}
+
+function wqPick(tileIdx){
+  if(wqCorrect)return;
+  const tile=document.getElementById('wqt'+tileIdx);
+  if(tile.classList.contains('used'))return;
+  tile.classList.add('used');
+  wqAnswer.push({tileIdx,letter:wqShuffled[tileIdx]});
+  updateWqSlots();
+  if(wqAnswer.length===wqShuffled.length)checkWordQuiz();
+}
+
+function updateWqSlots(){
+  const slots=document.querySelectorAll('.wq-slot');
+  wqAnswer.forEach((ans,i)=>{slots[i].innerHTML=`<span class="ar wq-slot-ar">${ans.letter.k}</span>`;slots[i].classList.add('filled');});
+}
+
+function checkWordQuiz(){
+  const correct=wqAnswer.every((ans,i)=>ans.letter.origIdx===i);
+  if(correct){quizGood++;wqCorrect=true;document.getElementById('quiz-feedback').className='quiz-feedback quiz-fb-ok';document.getElementById('quiz-feedback').textContent='✓ Parfait !';}
+  else{quizBad++;document.getElementById('quiz-feedback').className='quiz-feedback quiz-fb-ko';const correctOrder=quizQ.ls.map(l=>`<span class="ar">${l.k}</span>`).join(' ');document.getElementById('quiz-feedback').innerHTML=`✗ Ordre correct : ${correctOrder}`;}
+  const nb=document.createElement('button');nb.className='quiz-next-btn';nb.textContent=quizIdx+1<quizList.length?'Question suivante →':'Voir le résultat';nb.onclick=()=>{quizIdx++;renderQuiz();};document.getElementById('quiz-feedback').after(nb);
+}
+
+// ══════════════════════════════
+//  RÉVISION
+// ══════════════════════════════
+function buildRevision(){
+  const studied_words=allWords(CS).filter(w=>studied[CS.id].has(w.id));
+  if(studied_words.length===0){
+    document.getElementById('rev-content').innerHTML=`<div class="rev-empty"><div class="rev-empty-big">📖</div><div style="font-size:.95rem;color:#8BA0C4;margin-bottom:8px">Aucun mot exploré pour <strong>${CS.name}</strong></div><div style="font-size:.8rem;color:#4A5868">Explorez d'abord des mots dans l'onglet <strong>Sourate</strong></div><button class="nbtn" style="margin-top:14px" onclick="showTab('sourate',document.querySelector('.tab'))">→ Aller à la sourate</button></div>`;
+    return;
+  }
+  revList=shuffle(studied_words);revIdx=0;revRevealed=false;revStats[CS.id]={good:0,bad:0};
+  renderRev();
+}
+
+function renderRev(){
+  const ct=document.getElementById('rev-content');
+  if(revIdx>=revList.length){
+    const t=revList.length,g=revStats[CS.id].good,pct=Math.round((g/t)*100);
+    ct.innerHTML=`<div class="rev-card"><div class="rev-body"><div style="text-align:center;padding:25px 0"><div style="font-size:2.2rem;color:#E8C068;margin-bottom:6px">${g}/${t}</div><div style="font-size:.9rem;color:#8BA0C4;margin-bottom:16px">${pct>=80?'🌟 Très bien maîtrisé !':pct>=60?'👍 Bonne progression !':'📚 Continuez la révision'}</div><button class="quiz-restart-btn" onclick="buildRevision()">🔄 Relancer la révision</button></div></div></div>`;
+    return;
+  }
+  const word=revList[revIdx];revRevealed=false;
+  const letTiles=word.ls.map(l=>`<div class="rev-letter-tile"><div class="ar rev-lt-ar">${l.k}</div><div class="rev-lt-pos" style="color:${PC[l.p]}">${PL[l.p].fr}</div><div class="rev-lt-name">${LETTERS[l.k]?LETTERS[l.k].name:'?'}</div></div>`).join('');
+  ct.innerHTML=`
+  <div class="rev-card">
+    <div class="rev-header">
+      <div class="rev-counter">${revIdx+1} / ${revList.length} mots &nbsp;·&nbsp; <span style="color:#1B8A7A">✓ ${revStats[CS.id].good}</span> &nbsp; <span style="color:#C05050">✗ ${revStats[CS.id].bad}</span></div>
+      <div class="ar rev-word-ar">${word.ar}</div>
+      <div class="rev-trl">${word.trl}</div>
+    </div>
+    <div class="rev-body">
+      <div id="rev-reveal-zone">
+        <div style="text-align:center;font-size:.78rem;color:#4A5868;margin-bottom:8px">Lisez ce mot à voix haute, puis révélez la décomposition</div>
+        <button class="rev-reveal-btn" onclick="revealWord()">👁 Révéler les lettres</button>
+      </div>
+      <div id="rev-answer" style="display:none">
+        <div style="text-align:center;font-size:.75rem;color:#8BA0C4;margin-bottom:8px">« ${word.tr} »</div>
+        <div class="rev-letters">${letTiles}</div>
+        <div style="text-align:center;font-size:.77rem;color:#4A5868;margin-bottom:8px">Avez-vous lu correctement ?</div>
+        <div class="rev-self-eval">
+          <button class="rev-ok-btn" onclick="revSelfEval(true)">✓ Oui, je maîtrise</button>
+          <button class="rev-ko-btn" onclick="revSelfEval(false)">✗ À revoir</button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function revealWord(){
+  document.getElementById('rev-reveal-zone').style.display='none';
+  document.getElementById('rev-answer').style.display='block';
+  revRevealed=true;
+}
+
+function revSelfEval(ok){
+  if(ok)revStats[CS.id].good++;else revStats[CS.id].bad++;
+  revIdx++;renderRev();
+}
+
+// ══════════════════════════════
+//  DASHBOARD
+// ══════════════════════════════
+function buildDashboard(){
+  const ct=document.getElementById('dash-content');
+  const totalWords=Object.values(SURAHS).reduce((s,sr)=>s+allWords(sr).length,0);
+  const totalStudied=Object.keys(SURAHS).reduce((s,k)=>s+studied[k].size,0);
+  const totalLetters=new Set(Object.values(SURAHS).flatMap(sr=>allWords(sr).flatMap(w=>w.ls.map(l=>l.k)))).size;
+  const globalPct=Math.round((totalStudied/totalWords)*100);
+  const filiereLabel = FILIERE==='A'
+    ? '<span style="color:#1B8A7A;font-size:.72rem">Filière A — Arabe (Al-Bayyinah : 8 versets)</span>'
+    : '<span style="color:#C9973A;font-size:.72rem">Filière B — Générale (Al-Bayyinah : versets 1-4)</span>';
+  ct.innerHTML=`
+  <div class="dash-global">
+    <div class="dash-global-title">Progression globale — 17 sourates · ${filiereLabel}</div>
+    <div class="dash-global-num">${globalPct}%</div>
+    <div class="dash-global-sub">${totalStudied} / ${totalWords} mots explorés · ${totalLetters} lettres distinctes · 28 lettres de l'alphabet couvertes</div>
+    <div style="height:4px;background:rgba(255,255,255,.06);border-radius:2px;overflow:hidden;margin-top:10px;max-width:300px;margin-left:auto;margin-right:auto"><div style="height:100%;width:${globalPct}%;background:linear-gradient(90deg,#1B8A7A,#C9973A);border-radius:2px;transition:width .5s"></div></div>
+  </div>
+  <div class="dash-grid">${Object.values(SURAHS).map(sr=>{
+    const aw=allWords(sr),n=studied[sr.id].size,pct=Math.round((n/aw.length)*100);
+    const qs=quizStats[sr.id],qpct=qs.total?Math.round((qs.good/qs.total)*100):null;
+    const letters=[...new Set(aw.flatMap(w=>w.ls.map(l=>l.k)))];
+    const seenLetters=letters.filter(l=>aw.some(w=>studied[sr.id].has(w.id)&&w.ls.some(ll=>ll.k===l)));
+    return `<div class="dash-scard" style="border-color:${pct===100?'rgba(27,138,122,.3)':'rgba(255,255,255,.07)'}">
+      <div class="dash-scard-title">${sr.name}</div>
+      <div class="ar dash-scard-ar">${sr.nameAr}</div>
+      <div class="dash-stat-row"><span class="dash-stat-label">Mots explorés</span><span class="dash-stat-val">${n}/${aw.length}</span></div>
+      <div class="dash-mini-bar-bg"><div class="dash-mini-bar" style="width:${pct}%"></div></div>
+      <div class="dash-quiz-row">
+        <div class="dash-quiz-stat"><div class="dash-quiz-n" style="color:#1B8A7A">${qs.good}</div><div class="dash-quiz-l">Quiz ✓</div></div>
+        <div class="dash-quiz-stat"><div class="dash-quiz-n" style="color:#C05050">${qs.bad}</div><div class="dash-quiz-l">Quiz ✗</div></div>
+        <div class="dash-quiz-stat"><div class="dash-quiz-n" style="color:${qpct!==null?'#C9973A':'#4A5868'}">${qpct!==null?qpct+'%':'—'}</div><div class="dash-quiz-l">Score quiz</div></div>
+      </div>
+      <div class="dash-letters-seen"><div class="dash-letters-title">Lettres rencontrées (${seenLetters.length}/${letters.length})</div><div class="ar dash-letter-chips">${letters.map(l=>`<span class="dlchip" style="${seenLetters.includes(l)?'border-color:rgba(201,151,58,.3);background:rgba(201,151,58,.08)':'opacity:.35'}">${l}</span>`).join('')}</div></div>
+    </div>`;
+  }).join('')}</div>`;
+}
+
+// ══════════════════════════════
+//  SURAH SELECTOR
+// ══════════════════════════════
+function selectSurah(id,btn){
+  CS=SURAHS[id];currentWord=null;
+  document.querySelectorAll('.snav').forEach(b=>b.classList.remove('on'));
+  if(btn)btn.classList.add('on');
+  buildSourateTab();
+  document.getElementById('detail-empty').style.display='';
+  document.getElementById('detail-panel').style.display='none';
+}
+
+// ══════════════════════════════
+//  TABS
+// ══════════════════════════════
+function showTab(name,btn){
+  ['sourate','quiz','revision','dashboard','letters','diacritics','tajwid'].forEach(t=>{
+    document.getElementById('tab-'+t).style.display=t===name?'block':'none';
+  });
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));
+  if(btn)btn.classList.add('on');
+  if(name==='quiz')startQuiz();
+  if(name==='revision')buildRevision();
+  if(name==='dashboard')buildDashboard();
+}
+
+// ══════════════════════════════
+//  ALPHABET
+// ══════════════════════════════
+function buildAlphabet(){
+  const grid=document.getElementById('alpha-grid');
+  Object.entries(LETTERS).forEach(([key,info])=>{
+    const c=document.createElement('div');c.className='lcard';
+    const forms=Object.entries(info.forms).map(([pos,form])=>`<div style="text-align:center"><div class="ar lf-ar" style="color:${PC[pos]}">${form}</div><div class="lf-lbl">${PL[pos].fr.slice(0,3)}</div></div>`).join('');
+    c.innerHTML=`<div class="ar lcard-main">${info.forms.isolated}</div><div class="lcard-name">${info.name}</div><div class="ar lcard-name-ar">${info.nameAr}</div><div class="lcard-ph">${info.ph}</div><div class="lcard-forms">${forms}</div>${info.note?`<div class="lcard-note">⚠ ${info.note.slice(0,44)}${info.note.length>44?'…':''}</div>`:''}`;
+    grid.appendChild(c);
+  });
+}
+
+// ══════════════════════════════
+//  DIACRITICS
+// ══════════════════════════════
+const DIACRITICS=[
+  {ex:'بَ',exL:'ba',       name:'Fatha', nameAr:'فَتْحة', desc:'Voyelle brève A',detail:'Trait oblique au-dessus',col:'#C9973A'},
+  {ex:'بِ',exL:'bi',       name:'Kasra', nameAr:'كَسْرة', desc:'Voyelle brève I',detail:'Trait oblique en dessous',col:'#2D7DB3'},
+  {ex:'بُ',exL:'bu',       name:'Damma', nameAr:'ضَمَّة', desc:'Voyelle brève U',detail:'Petit wâw au-dessus',col:'#1B8A7A'},
+  {ex:'بْ',exL:'b (arrêté)',name:'Sukûn', nameAr:'سُكُون',desc:'Pas de voyelle',detail:'Cercle vide — consonne arrêtée',col:'#8B6FC0'},
+  {ex:'بَّ',exL:'bba',     name:'Shaddah',nameAr:'شَدَّة', desc:'Consonne doublée',detail:'Signe en w — gémination',col:'#A05060'},
+  {ex:'بًا',exL:'ban',     name:'Tanwîn',nameAr:'تَنْوِين',desc:'N final',detail:'Double voyelle en fin de mot',col:'#6A8A3A'},
+];
+function buildDiacritics(){
+  const grid=document.getElementById('dia-grid');
+  DIACRITICS.forEach(d=>{
+    const c=document.createElement('div');c.className='dcard';c.style.borderColor=d.col+'35';
+    c.innerHTML=`<div class="ar dcard-ex" style="color:${d.col}">${d.ex}</div><div class="dcard-name">${d.name}</div><div class="ar dcard-name-ar">${d.nameAr}</div><div class="dcard-desc">${d.desc}</div><div class="dcard-detail">${d.detail}</div><div class="ar dcard-exbox" style="background:${d.col}12;border:1px solid ${d.col}30">${d.ex} = ${d.exL}</div>`;
+    grid.appendChild(c);
+  });
+}
+
+// ══════════════════════════════
+//  TAJWID TAB
+// ══════════════════════════════
+function buildTajwidTab(){
+  const grid=document.getElementById('tajwid-grid');
+  Object.entries(TAJWID).forEach(([key,tj])=>{
+    const c=document.createElement('div');c.className='tjcard';c.style.borderColor=tj.col+'35';
+    const letters=tj.letters?`<div class="tjcard-letters">${tj.letters.map(l=>`<span class="ar tjcard-letter" style="color:${tj.col}">${l}</span>`).join('')}</div>`:'';
+    c.innerHTML=`<div class="tjcard-head"><div class="tjcard-icon" style="color:${tj.col}">${tj.icon}</div><div><div class="tjcard-name">${tj.name}</div><div class="ar tjcard-name-ar" style="color:${tj.col}">${tj.nameAr}</div></div></div><div class="tjcard-desc">${tj.desc}</div>${letters}<div class="tjcard-ex" style="background:${tj.col}10;border:1px solid ${tj.col}30"><div style="font-size:.68rem;color:#8BA0C4;margin-bottom:2px">Exemple :</div><div class="ar" style="color:#E8C068;font-size:.98rem">${tj.ex.split('→')[0]}</div><div style="font-size:.73rem;color:${tj.col};margin-top:2px">→ ${tj.ex.split('→')[1]||''}</div></div>`;
+    grid.appendChild(c);
+  });
+}
+
+init();
+</script>
+</body>
+</html>
